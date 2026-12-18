@@ -510,7 +510,7 @@ function blitzQ(){const P=prof(),idx=LEVELS.map((L,i)=>i).filter(i=>unlocked(P,i
 function startRound(mode,li){clearInterval(timerI);busy=false;
   const L=LEVELS[li];
   RD={mode,li,i:0,ok:0,streak:0,maxs:0,xp:0,dust:0,extra:0,st:'ask',inp:''};
-  if(mode==='lvl'){RD.qs=makeQs(L.g,L.len||10);RD.n=RD.qs.length;RD.title=`Planet ${L.n}: ${L.t}`;RD.h=L.h}
+  if(mode==='lvl'){RD.done=(prof().stars[L.id]||0)>=3;RD.qs=makeQs(L.g,L.len||10);RD.n=RD.qs.length;RD.title=`Planet ${L.n}: ${L.t}`;RD.h=L.h}
   else if(mode==='fix'){RD.qs=fixQs();RD.n=10;RD.title='Reparatur-Mission';RD.h=200}
   else if(mode==='warm'){RD.qs=warmQs();RD.n=10;RD.title='Warm-up: 10 Aufgaben zum Einstieg';RD.h=30}
   else{RD.qs=[blitzQ()];RD.title='Blitzrunde';RD.end=Date.now()+60000;RD.h=50}
@@ -533,8 +533,8 @@ function key(v){if(!RD||busy)return;
 function touchDay(P){const t=today();if(P.days.last!==t){P.days.streak=P.days.last===yday()?P.days.streak+1:1;P.days.last=t}if(P.daily.date!==t)P.daily={date:t,n:0};P.daily.n++}
 function check(){const q=RD.qs[RD.i],ok=+RD.inp===q.a,P=prof(),bl=RD.mode==='blitz';rec(q.k,ok);
   if(ok){RD.streak++;RD.maxs=Math.max(RD.maxs,RD.streak);P.best=Math.max(P.best,RD.streak);P.total++;touchDay(P);
-    const g=bl?5:10+(RD.streak>=5?5:0);RD.xp+=g;RD.dust+=1;if(!q.rep)RD.ok++;
-    $('card').className='qcard good';$('fb').className='good';$('fb').textContent=pick(['Richtig!','Super!','Genau!','Stark!','Treffer!'])+` +${g} XP`+(RD.streak>=5&&!bl?' (Serienbonus)':'');
+    const g=RD.done?1:bl?5:10+(RD.streak>=5?5:0);RD.xp+=g;if(!RD.done)RD.dust+=1;if(!q.rep)RD.ok++;
+    $('card').className='qcard good';$('fb').className='good';$('fb').textContent=pick(['Richtig!','Super!','Genau!','Stark!','Treffer!'])+` +${g} XP`+(RD.streak>=5&&!bl&&!RD.done?' (Serienbonus)':'');
     sGood();busy=true;setTimeout(()=>{busy=false;nextQ()},bl?350:700)}
   else{RD.streak=0;$('card').className='qcard bad';$('fb').className='bad';$('fb').textContent=`Nicht ganz. Richtig ist ${fmt(q.a)}.`;
     $('hint').innerHTML=q.h;$('hint').hidden=false;sBad();
@@ -548,10 +548,10 @@ function nextQ(){RD.i++;RD.inp='';RD.st='ask';
 function finish(){clearInterval(timerI);const P=prof(),rd=RD,r0=rankOf(P.xp).i;RD=null;
   const info={stars:null,rows:[],btns:[],badges:[]};
   if(rd.mode==='lvl'){const L=LEVELS[rd.li],f=rd.ok/rd.n,s=f>=1?3:f>=.9?2:f>=.7?1:0,prev=P.stars[L.id]||0;
-    if(s>prev)P.stars[L.id]=s;rd.xp+=s*15;rd.dust+=s*5;P.rounds++;info.stars=s;
+    if(s>prev)P.stars[L.id]=s;if(!rd.done){rd.xp+=s*15;rd.dust+=s*5}P.rounds++;info.stars=s;
     const need=Math.ceil(rd.n*.7);
     info.title=s?`Planet ${L.n} erreicht!`:'Fast geschafft!';
-    info.sub=`${rd.ok} von ${rd.n} beim ersten Versuch richtig. `+(s===0?`Für den ersten Stern brauchst du ${need} von ${rd.n}. Du schaffst das!`:s<3?`Für ${s+1} Sterne: ${s===1?Math.ceil(rd.n*.9):rd.n} von ${rd.n}.`:'Perfekt, alles richtig!');
+    info.sub=`${rd.ok} von ${rd.n} beim ersten Versuch richtig. `+(s===0?`Für den ersten Stern brauchst du ${need} von ${rd.n}. Du schaffst das!`:s<3?`Für ${s+1} Sterne: ${s===1?Math.ceil(rd.n*.9):rd.n} von ${rd.n}.`:'Perfekt, alles richtig!')+(rd.done?' Dieser Planet hatte schon 3 Sterne, darum gibt es nur 1 XP pro Aufgabe und keinen Sternenstaub. Neue Planeten und die Blitzrunde bringen mehr.':'');
     const nx=LEVELS[rd.li+1];
     if(nx&&prev===0&&s>=1){info.sub+=` Neuer Planet freigeschaltet: ${nx.n}.`}
     info.btns.push(['Nochmal','again',null,'alt']);if(nx&&unlocked(P,rd.li+1))info.btns.push([`Weiter zu ${nx.n}`,'level',rd.li+1]);info.btns.push(['Sternenkarte','map',null,'alt'])}
