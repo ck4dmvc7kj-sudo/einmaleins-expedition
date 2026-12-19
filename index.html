@@ -839,8 +839,8 @@ $('imp').addEventListener('change',async e=>{const f=e.target.files[0];e.target.
 /* ---------- Weihnachtsstern ----------
    Ab XMAS.from bringt ein Stern mit Schweif dem Profil in XMAS.vip eine Entscheidungs-Mission
    (Camper-Wochenende: Skyline Park oder LEGOLAND). Profile in XMAS.test sehen ihn jederzeit (zum Ausprobieren).
-   Alle anderen Profile bekommen vom 24. bis XMAS.gift einmal ein kleines Geschenk. Namen ohne Leerzeichen und Zeichen. */
-const XMAS={from:'2026-12-24',gift:'2026-12-26',till:'2027-01-31',vip:['ellarakete'],test:['enzo'],dust:30,
+   Alle anderen Profile bekommen von XMAS.giftFrom bis XMAS.gift einmal ein kleines Geschenk. Namen ohne Leerzeichen und Zeichen. */
+const XMAS={from:'2026-12-25',giftFrom:'2026-12-24',gift:'2026-12-26',till:'2027-01-31',vip:['ellarakete'],test:['enzo'],dust:30,
   dest:{s:{n:'Allgäu Skyline Park',k:'Skyline Park',d:'Über 60 Bahnen, von gemütlich bis wild. Dort warst du noch nie!',camp:'Übernachtung im Camper in Bad Wörishofen, mit dem Fahrrad oder ÖV zum Park'},
         l:{n:'LEGOLAND Deutschland',k:'LEGOLAND',d:'Bahnen und ganz viel LEGO. Ein Wiedersehen!',camp:'Übernachtung im Camper im LEGOLAND Feriendorf, gleich neben dem Park'}},
   rounds:[
@@ -922,7 +922,7 @@ const xImg=k=>XI[k]?`<svg class="ximg" viewBox="0 0 160 90" aria-hidden="true">$
 const nkey=n=>String(n).toLowerCase().replace(/[^a-zäöüéèà]/g,'');
 const xTest=P=>XMAS.test.includes(nkey(P.name));
 const xVip=P=>xTest(P)||XMAS.vip.includes(nkey(P.name))&&today()>=XMAS.from&&today()<=XMAS.till;
-const xGift=P=>!xVip(P)&&!P.xstar&&today()>=XMAS.from&&today()<=XMAS.gift;
+const xGift=P=>!xVip(P)&&!XMAS.vip.includes(nkey(P.name))&&!P.xstar&&today()>=XMAS.giftFrom&&today()<=XMAS.gift;
 const xFirst=P=>esc(P.name.trim().split(/\s+/)[0]);
 let XS=null,XFLOWN=false;
 function cometSvg(){return `<svg viewBox="-40 -40 80 80" aria-hidden="true"><defs><linearGradient id="xtail" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="-150" y2="-150"><stop offset="0" stop-color="#fffbe0"/><stop offset=".3" stop-color="#ffd23f" stop-opacity=".8"/><stop offset="1" stop-color="#ff7cc0" stop-opacity="0"/></linearGradient><radialGradient id="xglow"><stop offset="0" stop-color="#fff6c0"/><stop offset="1" stop-color="#ffd23f" stop-opacity="0"/></radialGradient></defs>

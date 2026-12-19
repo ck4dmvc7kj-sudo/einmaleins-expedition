@@ -14,7 +14,7 @@ Ein spielerischer Rechentrainer für das 1×1. Man fliegt mit einer Rakete von P
 
 Die Welten 1–5 bilden die **Rechen-Galaxie**, die Welten 6–9 die **Grössen-Galaxie**. Nach bestandener Meisterprüfung gibt es einen Hyperraum-Sprung in die neue Galaxie; oben auf der Sternenkarte kann man zwischen den Galaxien wechseln. Ein neues Thema wird ein neuer Eintrag in `GALAXIES`.
 
-Vom 24. bis 26. Dezember bringt ein Weihnachtsstern allen Profilen einmal 30 Sternenstaub und das Abzeichen «Weihnachtsstern». Einstellungen in `XMAS` in der `index.html`.
+Vom 24. bis 26. Dezember bringt ein Weihnachtsstern allen anderen Profilen einmal 30 Sternenstaub und das Abzeichen «Weihnachtsstern». Einstellungen in `XMAS` in der `index.html`.
 
 Dazu gibt es Sterne, XP, Ränge, Abzeichen, eine 60-Sekunden-Blitzrunde, eine farbige 1×1-Tafel mit Reparatur-Mission, einen Hangar zum Freischalten und ein freiwilliges Warm-up (Karte unter dem Tagesziel).
 
