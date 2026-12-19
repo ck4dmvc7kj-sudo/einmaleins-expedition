@@ -910,7 +910,7 @@ function xRender(){let d=$('xmas');if(!d){d=document.createElement('div');d.id='
   const P=prof(),R0=XS.step==='q'||XS.step==='pick'?xRound():null,n=XMAS.rounds.length;let h='';
   if(XS.step==='gift')h=`<div class="xstar big">${cometSvg()}</div><h2>Frohe Weihnachten, ${xFirst(P)}!</h2><p>Der Weihnachtsstern hat dir ein Geschenk mitgebracht: ${XMAS.dust} Sternenstaub für den Hangar.</p><div class="row c"><button class="btn" data-act="xgiftok">Danke!</button></div>`;
   else if(XS.step==='intro')h=`<div class="xstar big">${cometSvg()}</div><h2>Frohe Weihnachten, ${xFirst(P)}!</h2>
-    <p>Ich bin der Weihnachtsstern und bringe dir eine geheime Botschaft von deinen Eltern:</p><p class="xbig">Ihr fahrt mit dem Camper ein ganzes Wochenende in einen Freizeitpark!</p><p>Aber in welchen? <b>Das entscheidest du.</b></p>
+    <p>Ich bin der Weihnachtsstern und bringe dir eine geheime Botschaft von Mama und Papa:</p><p class="xbig">Ihr fahrt mit dem Camper ein ganzes Wochenende in einen Freizeitpark!</p><p>Aber in welchen? <b>Das entscheidest du.</b></p>
     <div class="xdest"><div class="sk"><b>${XMAS.dest.s.n}</b><small>${XMAS.dest.s.d}</small></div><div class="lg"><b>${XMAS.dest.l.n}</b><small>${XMAS.dest.l.d}</small></div></div>
     <p class="mut">In ${n} Runden löst du je eine Rechnung. Dann zeige ich dir zwei Dinge aus den Parks, und du wählst, was dir besser gefällt. Die Waage zählt mit.</p>${xTest(P)?'<p class="tag">Testmodus</p>':''}
     <div class="row c"><button class="btn" data-act="xgo">Mission starten</button></div>`;
@@ -923,7 +923,7 @@ function xRender(){let d=$('xmas');if(!d){d=document.createElement('div');d.id='
     h=`${scaleSvg()}<p class="mut">Die Waage hat entschieden: ${XS.s} zu ${XS.l}.</p><div class="xstar notail">${cometSvg()}</div><p>Der Weihnachtsstern schreibt dein Ziel an den Himmel:</p><h2 class="xwin">${XMAS.dest[w].n}</h2>
       <p>Ist das deine Wahl?</p><div class="row c"><button class="btn" data-act="xyes">Ja, da will ich hin!</button><button class="btn alt" data-act="xagain">Nochmals entscheiden</button></div>`}
   else if(XS.step==='voucher'){const w=P.xmas.pick;
-    h=`<div class="voucher"><div class="xstar notail">${cometSvg()}</div><small>Gutschein</small><p>für ein Camper-Wochenende im</p><h2>${XMAS.dest[w].n}</h2><p>${XMAS.dest[w].camp}</p><p class="vfrom">Frohe Weihnachten, ${xFirst(P)}!<br>Deine Eltern</p><small class="mut">Einlösbar in der Saison 2027</small></div>
+    h=`<div class="voucher"><div class="xstar notail">${cometSvg()}</div><small>Gutschein</small><p>für ein Camper-Wochenende im</p><h2>${XMAS.dest[w].n}</h2><p>${XMAS.dest[w].camp}</p><p class="vfrom">Frohe Weihnachten, ${xFirst(P)}!<br>Mama und Papa</p><small class="mut">Einlösbar in der Saison 2027</small></div>
       <div class="row c"><button class="btn" data-act="xsave">Gutschein speichern</button><button class="btn alt" data-act="xclose">Zur Sternenkarte</button></div>`}
   d.className='x-'+XS.step;d.innerHTML=`<div class="xbox">${h}</div>`;d.scrollTop=0;
   if($('xbeam'))xSetTilt(XS.tilt,true);
@@ -957,7 +957,7 @@ async function xSave(){const P=prof(),w=XMAS.dest[P.xmas.pick],cv=document.creat
   c.fillStyle='#f4f6ff';c.font=F(34,'400');c.fillText('für ein Camper-Wochenende im',600,315);
   c.fillStyle='#ffd23f';c.font=F(w.n.length>18?64:76);c.fillText(w.n,600,410);
   c.fillStyle='#b7c0f2';c.font=F(26,'400');c.fillText(w.camp,600,470);
-  c.fillStyle='#f4f6ff';c.font=F(38,'600');c.fillText(`Frohe Weihnachten, ${P.name.trim().split(/\s+/)[0]}!`,600,580);c.font=F(30,'400');c.fillText('Deine Eltern',600,630);
+  c.fillStyle='#f4f6ff';c.font=F(38,'600');c.fillText(`Frohe Weihnachten, ${P.name.trim().split(/\s+/)[0]}!`,600,580);c.font=F(30,'400');c.fillText('Mama und Papa',600,630);
   c.fillStyle='#b7c0f2';c.font=F(22,'400');c.fillText('Einlösbar in der Saison 2027',600,715);
   const filename=`Gutschein-${w.k.replace(/\s+/g,'-')}.png`;
   cv.toBlob(b=>{if(!b){toast('Speichern ging nicht. Mach am besten ein Foto vom Bildschirm.');return}
