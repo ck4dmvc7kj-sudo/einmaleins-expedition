@@ -217,6 +217,57 @@ button.chip{color:var(--mut)}
 .mbox{background:var(--pan);border:2px solid var(--line);border-radius:22px;padding:24px;max-width:420px}
 .mbox p{font-size:18px}
 
+.comet{position:fixed;z-index:15;left:50%;top:42%;width:120px;height:120px;margin:-60px 0 0 -60px;padding:0;border:0;background:none;animation:cfly 2.6s cubic-bezier(.15,.7,.3,1) both,cbob 1.6s 2.6s ease-in-out infinite alternate}
+.comet.here{animation:cbob 1.6s ease-in-out infinite alternate}
+.comet svg,.xstar svg{width:100%;height:100%;overflow:visible;filter:drop-shadow(0 0 16px #ffd23fbb)}
+.comet b{position:absolute;top:100%;left:50%;translate:-50% 4px;white-space:nowrap;background:var(--gold);color:#3a2800;border-radius:99px;padding:4px 14px;font-size:15px;box-shadow:0 4px 20px #0008;animation:hin .5s 2.5s both}
+.comet.here b{animation:none}
+.sp{animation:tw .8s var(--d,0s) ease-in-out infinite alternate}
+@keyframes cfly{0%{transform:translate(-75vw,-60vh) scale(.35)}100%{transform:none}}
+@keyframes cbob{to{transform:translateY(-10px) scale(1.06)}}
+#xmas{position:fixed;inset:0;z-index:50;overflow:auto;background:radial-gradient(circle at 50% 0,#2a3a9f,#0a0f2c 70%);padding:24px 16px 40px;text-align:center}
+#xmas .xbox{max-width:680px;margin:0 auto;display:grid;gap:12px;animation:hin .4s both}
+#xmas h2{color:var(--gold);font-size:clamp(28px,6vw,42px);margin:0}
+#xmas p{margin:0}
+#xmas .tag,#xmas .ghost{justify-self:center}
+.notail .tail,.notail .sp{display:none}
+#xmas .row.c{justify-content:center;margin-top:6px}
+.xstar{width:90px;height:90px;margin:20px auto 0}
+.xstar.big{width:120px;height:120px;margin-top:40px}
+.xbig{font-size:clamp(20px,4.5vw,26px);font-weight:800}
+.xdest,.xcards{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.xdest div,.xcards button{border-radius:18px;padding:14px;display:grid;gap:4px;text-align:left;border:3px solid;color:var(--ink);font:inherit}
+.xdest .sk,.xcards .sk{background:#2a1f5c;border-color:#8f6ae0}
+.xdest .lg,.xcards .lg{background:#4a2a10;border-color:#ff9a3d}
+.xdest b{font-size:18px}
+.xcards b{font-size:20px;line-height:1.2}
+.xcards small{font-weight:800;text-transform:uppercase;letter-spacing:.06em;font-size:12px;opacity:.85}
+.xcards span{font-size:15px;color:#e3e7ff}
+.xcards button:hover:not(:disabled){transform:translateY(-3px)}
+.xcards button:disabled{opacity:.45}
+.xcards button.chosen{opacity:1;box-shadow:0 0 0 4px var(--gold),0 0 30px #ffd23f88}
+.xhead{font-weight:800;color:var(--gold)}
+.scale{width:min(320px,80vw);margin:0 auto;display:block;overflow:visible}
+#xbeam{transform-box:view-box;transform-origin:160px 40px}
+#xbeam,#xpl,#xpr{transition:transform 1s cubic-bezier(.3,1.5,.5,1)}
+.scale .sc{fill:#fff;font:800 20px Lexend,system-ui,sans-serif}
+.slab{display:flex;justify-content:space-between;width:min(320px,80vw);margin:-6px auto 0;font-weight:800;font-size:14px}
+.slab .sk{color:#b99cff}.slab .lg{color:#ffb066}
+.xq{font-size:clamp(19px,4.4vw,24px);font-weight:600}
+.xans{font-size:clamp(30px,7vw,44px);font-weight:800;color:var(--gold)}
+.xans span{display:inline-block;min-width:3ch;padding:0 14px;border:3px dashed var(--line);border-radius:14px;background:var(--bg)}
+.xans.shake{animation:shake .3s}
+.xhint{background:var(--bg);border-radius:14px;padding:10px 14px}
+.xpad{margin-top:4px}
+.xok{font-size:20px;font-weight:800;color:#7be08a}
+.xwin{font-size:clamp(34px,8vw,60px)!important;text-shadow:0 0 24px #ffd23faa;animation:xwrite 1.6s .6s both}
+@keyframes xwrite{from{clip-path:inset(0 100% 0 0);opacity:.2}to{clip-path:inset(0 0 0 0)}}
+.voucher{border:6px double var(--gold);border-radius:22px;padding:10px 20px 24px;background:radial-gradient(circle at 50% 0,#24338f,#0a0f2c 80%);display:grid;gap:8px}
+.voucher>small:first-of-type{color:var(--gold);font-weight:800;letter-spacing:.3em;text-transform:uppercase;font-size:18px}
+.voucher .xstar{margin-top:6px}
+.vfrom{font-size:20px;font-weight:600;margin-top:10px!important}
+.xcard{border-color:var(--gold)!important}
+@media(max-width:520px){.xdest,.xcards{grid-template-columns:1fr}}
 .rk .flame{transform-box:view-box;transform-origin:30px 92px;animation:flk .16s infinite alternate}
 @keyframes flk{to{transform:scaleY(.78)}}
 @media(max-width:760px){.hero,.tafel,.hangar{grid-template-columns:minmax(0,1fr)}.hero{min-height:0}.art{max-height:300px;max-width:340px;justify-self:center;order:-1}.blitz{grid-template-columns:minmax(0,1fr)}.bolt{display:none}.bay{min-height:240px}}
@@ -266,6 +317,7 @@ button.chip{color:var(--mut)}
     <button data-act="tab" data-v="hangar" role="tab">Hangar</button>
   </nav>
   <div id="p-map" class="panel">
+    <div id="xslot"></div>
     <div class="mission" id="mission"></div>
     <div class="mission warm" id="warm"></div>
     <div class="gals" id="gals"></div>
@@ -554,6 +606,7 @@ const BADGES=[
   {id:'b-flag', s:'F',  n:'Flaggensammler',   d:'Flaggen in 3 verschiedenen Farben',      c:P=>new Set(Object.values(P.flags)).size>=3},
   {id:'b-spec', s:'S',  n:'Special',          d:'Ein Special aus dem Hangar gekauft',     c:P=>P.own.some(id=>Object.values(SHOP).flat().find(x=>x.id===id)?.when)},
   {id:'b-warm', s:'W',  n:'Gut aufgewärmt',   d:'An 5 Tagen das Warm-up gemacht',         c:P=>(P.warms||0)>=5},
+  {id:'b-xmas', s:'✦',  n:'Weihnachtsstern',  d:'Den Weihnachtsstern gefangen',          c:P=>!!P.xstar},
   {id:'b-tafel',s:'★',  n:'Goldene Tafel',    d:'Das ganze 1×1 gemeistert',              c:P=>TEN.every(r=>rowDone(P,r))},
   {id:'b-bl15', s:'15', n:'Blitzstart',       d:'15 richtige in einer Blitzrunde',       c:P=>P.blitz>=15},
   {id:'b-bl25', s:'25', n:'Lichtgeschwindigkeit',d:'25 richtige in einer Blitzrunde',    c:P=>P.blitz>=25},
@@ -647,7 +700,7 @@ function renderMap(){const P=prof(),cur=curLevel(),dn=P.daily.date===today()?P.d
   LEVELS.forEach((L,i)=>{if(galOf(L.w)!==GAL)return;if(i<=cur)MAPDONE++;if(L.w!==w){w=L.w;h+=`<h3 class="world"><span>${WORLDS[w]}</span></h3>`}
     const un=unlocked(P,i),s=P.stars[L.id]||0;
     h+=`<div class="prow"><button class="planet${i===cur?' cur':''}" style="--x:${OFF[i%4]}%" data-act="level" data-v="${i}" ${un?'':'disabled'}><span class="orb${i%3===1?' rg':''}" style="--h:${L.h}">${un?'':ic('lock')}${i===cur?rocketSvg(P.eq):''}${P.flags[L.id]?flagSvg(P.flags[L.id]):''}</span><b>${L.n}</b><small>${L.t}</small>${starsHtml(s)}</button></div>`});
-  $('planets').innerHTML=h;requestAnimationFrame(drawPath)}
+  $('planets').innerHTML=h;xSlot(P);requestAnimationFrame(drawPath)}
 function drawPath(){const box=$('map');if(!box.offsetParent)return;const r=box.getBoundingClientRect();
   const pts=[...box.querySelectorAll('.orb')].map(e=>{const b=e.getBoundingClientRect();return[b.left-r.left+b.width/2,b.top-r.top+b.height/2]});
   const path=a=>a.map((p,i)=>{if(!i)return`M${p[0]} ${p[1]}`;const q=a[i-1],m=(q[1]+p[1])/2;return`C${q[0]} ${m} ${p[0]} ${m} ${p[0]} ${p[1]}`}).join(' ');
@@ -782,9 +835,139 @@ $('imp').addEventListener('change',async e=>{const f=e.target.files[0];e.target.
     save();renderProfiles();toast(ps.length===1?`Profil «${ps[0].name.slice(0,16)}» geladen`:`${ps.length} Profile geladen`)};
   if(ex.length)modal(`${ex.map(p=>'«'+p.name.slice(0,16)+'»').join(', ')} gibt es auf diesem Gerät schon. Mit dem Stand aus der Datei ersetzen?`,'Ersetzen',go);else go()});
 
+/* ---------- Weihnachtsstern ----------
+   Ab XMAS.from bringt ein Stern mit Schweif dem Profil in XMAS.vip eine Entscheidungs-Mission
+   (Camper-Wochenende: Skyline Park oder LEGOLAND). Profile in XMAS.test sehen ihn jederzeit (zum Ausprobieren).
+   Alle anderen Profile bekommen vom 24. bis XMAS.gift einmal ein kleines Geschenk. Namen ohne Leerzeichen und Zeichen. */
+const XMAS={from:'2026-12-24',gift:'2026-12-26',till:'2027-01-31',vip:['ellarakete'],test:['enzo'],dust:30,
+  dest:{s:{n:'Allgäu Skyline Park',k:'Skyline Park',d:'Achterbahnen und wilde Bahnen. Dort warst du noch nie!',camp:'Übernachtung im Camper in Bad Wörishofen, ganz in der Nähe des Parks'},
+        l:{n:'LEGOLAND Deutschland',k:'LEGOLAND',d:'Bahnen und ganz viel LEGO. Ein Wiedersehen!',camp:'Übernachtung im Camper im LEGOLAND Feriendorf, gleich neben dem Park'}},
+  rounds:[
+    {t:'Achterbahn',q:'Das Sky Wheel ist 50 m hoch, Maximus 17 m. Wie viele Meter ist das Sky Wheel höher?',u:'m',a:33,h:'50 − 17: zuerst 50 − 10 = 40, dann 40 − 7 = 33.',
+     ask:'Auf welche Achterbahn hast du mehr Lust?',
+     s:['Sky Wheel','Europas höchste Überkopf-Achterbahn: senkrecht auf 50 m hinauf und dann wie eine Rakete in die Tiefe.'],
+     l:['Maximus','Flügel-Achterbahn in der Welt LEGO Mythica: Du sitzt neben der Schiene, die Beine baumeln, zweimal kopfüber.']},
+    {t:'Nass werden',q:'Ein Boot beim Sky Rafting hat Platz für 9 Personen. Wie viele Personen passen in 7 Boote?',u:'Personen',a:63,h:'7 · 9: rechne 7 · 10 = 70 und dann 70 − 7 = 63.',
+     ask:'Wo wirst du lieber nass?',
+     s:['Wildwasserbahn und Sky Rafting','Im Kanu durch ein altes Bergwerk und einen 30 m hohen Wasserfall hinunter, im runden Boot wild drehend durch die Schlucht.'],
+     l:['Land der Piraten','Wasserschlacht bei den Piraten: Mit Wasserkanonen spritzen und selber nass gespritzt werden.']},
+    {t:'Bauen oder fliegen',q:'Ein 2×4-Stein hat 8 Noppen. Wie viele Noppen haben 6 solche Steine?',u:'Noppen',a:48,h:'6 · 8 = 48. Tipp: 5 · 8 = 40, dazu noch 8.',
+     ask:'Was machst du lieber?',
+     s:['Looping Alois','Selber Pilotin sein: Mit dem Joystick lenkst du einen Doppeldecker bis 7 m hoch und drehst dich kopfüber.'],
+     l:['Selber bauen','Im Park sind über 58 Millionen LEGO Steine verbaut. In der Welt IMAGINATION darfst du selber bauen und tüfteln.']},
+    {t:'Bauchkribbeln oder staunen',q:'Im Sky Fall fahren 16 Personen mit. Wie viele Personen sind es nach 5 Fahrten?',u:'Personen',a:80,h:'5 · 16 = 5 · 10 + 5 · 6 = 50 + 30 = 80.',
+     ask:'Was möchtest du lieber erleben?',
+     s:['Sky Fall','Freifallturm: langsam auf 24 m hinauf, kurz die Aussicht geniessen und dann plötzlich im freien Fall hinunter.'],
+     l:['Miniland','Ganze Städte aus über 23 Millionen LEGO Steinen, gebaut von 140 Modellbauerinnen und Modellbauern.']},
+    {t:'Abenteuer',q:'Eine Ninja übt 8 Bewegungen, und das 7-mal. Wie viele Bewegungen sind das?',u:'Bewegungen',a:56,h:'7 · 8 = 56. Merksatz: 5, 6, 7, 8, also 56 = 7 · 8.',
+     ask:'Welches Abenteuer reizt dich mehr?',
+     s:['Sky Rider','Hängebahn: Zu viert sitzt ihr wie an einem runden Tisch, die Füsse baumeln in der Luft, und ihr schwebt durch weite Kurven.'],
+     l:['NINJAGO The Ride','Du fährst durch die Ninja-Welt und kämpfst mit Handbewegungen gegen die Gegner, ganz ohne Knöpfe.']},
+    {t:'Selber steuern',q:'Eine Runde dauert 4 min. Wie lange dauern 9 Runden?',u:'min',a:36,h:'9 · 4 = 36. Tipp: 10 · 4 = 40, minus 4.',
+     ask:'Wo steuerst du lieber selber?',
+     s:['Sky Dragster','Achterbahn auf Motorrädern: Du bestimmst selbst, wie schnell du fährst.'],
+     l:['LEGOLAND Fahrschule','Mit einem kleinen Auto durch eine Stadt mit Ampeln und Verkehrsschildern fahren.']},
+    {t:'Neu oder Wiedersehen',q:'Du schaffst 8 Attraktionen an einem Tag. Wie viele schaffst du an 2 Tagen?',u:'Attraktionen',a:16,h:'2 · 8 = 8 + 8 = 16.',
+     ask:'Was ist dir lieber?',
+     s:['Etwas ganz Neues','Im Skyline Park warst du noch nie. Über 60 Attraktionen, die du alle zum ersten Mal entdeckst.'],
+     l:['Ein Wiedersehen','Im LEGOLAND warst du schon. Du fährst deine Lieblingsbahnen nochmals und entdeckst, was du letztes Mal verpasst hast.']},
+    {t:'Camping',q:'Vom Campingplatz zum LEGOLAND läufst du 10 Minuten. Wie viele Minuten sind es, wenn du 3-mal hin und zurück gehst?',u:'min',a:60,h:'Hin und zurück sind 10 + 10 = 20 min. 3 · 20 = 60.',
+     ask:'Wo möchtest du lieber campen?',
+     s:['Campen in der Nähe','Ihr übernachtet auf einem Platz etwas ausserhalb und fahrt am Morgen mit dem Camper zum Park.'],
+     l:['Campen im Feriendorf','Der Campingplatz ist im LEGOLAND Feriendorf, nur 10 Gehminuten vom Park. Ihr lauft zu Fuss hin.']}],
+  tie:{t:'Die Waage ist gerade',q:'Die Waage ist ganz gerade! Löse noch: 7 · 8 + 4',u:'',a:60,h:'Punkt vor Strich: zuerst 7 · 8 = 56, dann 56 + 4 = 60.',
+     ask:'Wenn du nur eins wählen darfst: Was wäre schöner?',
+     s:['Ein Wochenende voller Bahnen','Achterbahnen, Wasserbahnen, Freifallturm: Nervenkitzel von morgens bis abends.'],
+     l:['Bahnen und LEGO','Achterbahnen und dazu Miniland, Bauen und ganz viel LEGO.']}
+};
+const nkey=n=>String(n).toLowerCase().replace(/[^a-zäöüéèà]/g,'');
+const xTest=P=>XMAS.test.includes(nkey(P.name));
+const xVip=P=>xTest(P)||XMAS.vip.includes(nkey(P.name))&&today()>=XMAS.from&&today()<=XMAS.till;
+const xGift=P=>!xVip(P)&&!P.xstar&&today()>=XMAS.from&&today()<=XMAS.gift;
+const xFirst=P=>esc(P.name.trim().split(/\s+/)[0]);
+let XS=null,XFLOWN=false;
+function cometSvg(){return `<svg viewBox="-40 -40 80 80" aria-hidden="true"><defs><linearGradient id="xtail" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="-150" y2="-150"><stop offset="0" stop-color="#fffbe0"/><stop offset=".3" stop-color="#ffd23f" stop-opacity=".8"/><stop offset="1" stop-color="#ff7cc0" stop-opacity="0"/></linearGradient><radialGradient id="xglow"><stop offset="0" stop-color="#fff6c0"/><stop offset="1" stop-color="#ffd23f" stop-opacity="0"/></radialGradient></defs>
+  <path class="tail" d="M9 -9L-118 -170Q-168 -168 -170 -118L-9 9Z" fill="url(#xtail)"/><circle class="sp" cx="-60" cy="-75" r="2.5" fill="#fff"/><circle class="sp" cx="-95" cy="-80" r="2" fill="#ffe9a8" style="--d:.4s"/><circle class="sp" cx="-80" cy="-115" r="1.8" fill="#fff" style="--d:.8s"/>
+  <circle r="30" fill="url(#xglow)"/><path d="M0-24l6.5 14.5 15.8 1.7-11.8 10.6 3.3 15.6L0 10.4l-13.8 8 3.3-15.6-11.8-10.6 15.8-1.7Z" fill="#ffd23f" stroke="#fff6c0" stroke-width="2" stroke-linejoin="round"/><circle r="5" fill="#fffbe0"/></svg>`}
+function xSlot(P){const s=$('xslot');if(!s)return;
+  if(xVip(P)&&!P.xmas||xGift(P)){s.innerHTML=`<button class="comet${XFLOWN?' here':''}" data-act="xstar" aria-label="Weihnachtsstern antippen">${cometSvg()}<b>Tipp mich an!</b></button>`;
+    if(!XFLOWN){XFLOWN=true;setTimeout(()=>[1568,1319,1175,1568,2093].forEach((f,i)=>tone(f,.3,'sine',i*.16)),1800)}return}
+  s.innerHTML=xVip(P)&&P.xmas?`<div class="mission warm xcard"><div><b>Botschaft vom Weihnachtsstern</b><p class="mut">Camper-Wochenende: ${XMAS.dest[P.xmas.pick].n}</p></div><div class="row"><button class="btn" data-act="xvoucher">Gutschein ansehen</button>${xTest(P)?'<button class="btn alt" data-act="xreset">Nochmals testen</button>':''}</div></div>`:''}
+function xStar(){const P=prof();if(xVip(P)&&!P.xmas){XS={step:'intro',r:0,s:0,l:0,inp:'',bad:0,tie:false,tilt:0};xRender();return}
+  if(xGift(P)){XS={step:'gift'};xRender()}}
+const xRound=()=>XS.r<XMAS.rounds.length?XMAS.rounds[XS.r]:XMAS.tie;
+const xTilt=()=>Math.max(-22,Math.min(22,(XS.l-XS.s)*5.5));
+function scaleSvg(){return `<svg class="scale" viewBox="0 0 320 190" aria-hidden="true"><path d="M160 40V172M118 178h84" stroke="#c9d1f0" stroke-width="7" stroke-linecap="round"/><circle cx="160" cy="34" r="9" fill="#ffd23f"/>
+  <g id="xbeam" style="transform:rotate(${XS.tilt}deg)"><path d="M50 40H270" stroke="#ffd23f" stroke-width="7" stroke-linecap="round"/></g>
+  <g id="xpl"><path d="M0 0L-30 60M0 0L30 60" stroke="#c9d1f0" stroke-width="2"/><path d="M-44 60h88a44 22 0 0 1-88 0Z" fill="#8f6ae0"/><text y="76" text-anchor="middle" class="sc">${XS.s}</text></g>
+  <g id="xpr"><path d="M0 0L-30 60M0 0L30 60" stroke="#c9d1f0" stroke-width="2"/><path d="M-44 60h88a44 22 0 0 1-88 0Z" fill="#ff9a3d"/><text y="76" text-anchor="middle" class="sc">${XS.l}</text></g>
+  </svg><div class="slab"><span class="sk">${XMAS.dest.s.k}</span><span class="lg">${XMAS.dest.l.k}</span></div>`}
+function xSetTilt(t,now){XS.tilt=t;const a=t*Math.PI/180,c=Math.cos(a)*110,s=Math.sin(a)*110;
+  const b=$('xbeam'),pl=$('xpl'),pr=$('xpr');if(!b)return;b.style.transform=`rotate(${t}deg)`;pl.style.transform=`translate(${160-c}px,${40-s}px)`;pr.style.transform=`translate(${160+c}px,${40+s}px)`;
+  if(now){for(const e of[b,pl,pr])e.style.transition='none';b.getBoundingClientRect();for(const e of[b,pl,pr])e.style.transition=''}
+  pl.querySelector('text').textContent=XS.s;pr.querySelector('text').textContent=XS.l}
+function xRender(){let d=$('xmas');if(!d){d=document.createElement('div');d.id='xmas';document.body.appendChild(d)}
+  const P=prof(),R0=XS.step==='q'||XS.step==='pick'?xRound():null,n=XMAS.rounds.length;let h='';
+  if(XS.step==='gift')h=`<div class="xstar big">${cometSvg()}</div><h2>Frohe Weihnachten, ${xFirst(P)}!</h2><p>Der Weihnachtsstern hat dir ein Geschenk mitgebracht: ${XMAS.dust} Sternenstaub für den Hangar.</p><div class="row c"><button class="btn" data-act="xgiftok">Danke!</button></div>`;
+  else if(XS.step==='intro')h=`<div class="xstar big">${cometSvg()}</div><h2>Frohe Weihnachten, ${xFirst(P)}!</h2>
+    <p>Ich bin der Weihnachtsstern und bringe dir eine geheime Botschaft von deinen Eltern:</p><p class="xbig">Ihr fahrt mit dem Camper ein ganzes Wochenende in einen Freizeitpark!</p><p>Aber in welchen? <b>Das entscheidest du.</b></p>
+    <div class="xdest"><div class="sk"><b>${XMAS.dest.s.n}</b><small>${XMAS.dest.s.d}</small></div><div class="lg"><b>${XMAS.dest.l.n}</b><small>${XMAS.dest.l.d}</small></div></div>
+    <p class="mut">In ${n} Runden löst du je eine Rechnung. Dann zeige ich dir zwei Dinge aus den Parks, und du wählst, was dir besser gefällt. Die Waage zählt mit.</p>${xTest(P)?'<p class="tag">Testmodus</p>':''}
+    <div class="row c"><button class="btn" data-act="xgo">Mission starten</button></div>`;
+  else if(XS.step==='q'||XS.step==='pick'){
+    h=`<p class="xhead">${XS.tie?'Entscheidungsrunde':`Runde ${XS.r+1} von ${n}`} · ${R0.t}</p>${scaleSvg()}`;
+    if(XS.step==='q')h+=`<p class="xq">${R0.q}</p><div class="xans${XS.bad?' shake':''}"><span id="xin">${XS.inp||'?'}</span> ${R0.u}</div>${XS.bad?`<p class="xhint">Fast! ${R0.h}</p>`:''}
+      <div class="pad xpad">${[7,8,9,4,5,6,1,2,3].map(k=>`<button data-act="xkey" data-v="${k}">${k}</button>`).join('')}<button data-act="xkey" data-v="del" class="del" aria-label="Löschen">⌫</button><button data-act="xkey" data-v="0">0</button><button data-act="xkey" data-v="ok" class="ok">OK</button></div>`;
+    else h+=`<p class="xok">Richtig! ${R0.ask}</p><div class="xcards"><button class="sk" data-act="xpick" data-v="s"><small>${XMAS.dest.s.k}</small><b>${R0.s[0]}</b><span>${R0.s[1]}</span></button><button class="lg" data-act="xpick" data-v="l"><small>${XMAS.dest.l.k}</small><b>${R0.l[0]}</b><span>${R0.l[1]}</span></button></div>${XS.tie?'':'<button class="ghost" data-act="xpick" data-v="=">Beide gleich gut</button>'}`}
+  else if(XS.step==='end'){const w=XS.l>XS.s?'l':'s';XS.win=w;
+    h=`${scaleSvg()}<p class="mut">Die Waage hat entschieden: ${XS.s} zu ${XS.l}.</p><div class="xstar notail">${cometSvg()}</div><p>Der Weihnachtsstern schreibt dein Ziel an den Himmel:</p><h2 class="xwin">${XMAS.dest[w].n}</h2>
+      <p>Ist das deine Wahl?</p><div class="row c"><button class="btn" data-act="xyes">Ja, da will ich hin!</button><button class="btn alt" data-act="xagain">Nochmals entscheiden</button></div>`}
+  else if(XS.step==='voucher'){const w=P.xmas.pick;
+    h=`<div class="voucher"><div class="xstar notail">${cometSvg()}</div><small>Gutschein</small><p>für ein Camper-Wochenende im</p><h2>${XMAS.dest[w].n}</h2><p>${XMAS.dest[w].camp}</p><p class="vfrom">Frohe Weihnachten, ${xFirst(P)}!<br>Deine Eltern</p><small class="mut">Einlösbar in der Saison 2027</small></div>
+      <div class="row c"><button class="btn" data-act="xsave">Gutschein speichern</button><button class="btn alt" data-act="xclose">Zur Sternenkarte</button></div>`}
+  d.className='x-'+XS.step;d.innerHTML=`<div class="xbox">${h}</div>`;d.scrollTop=0;
+  if($('xbeam'))xSetTilt(XS.tilt,true);
+  if(XS.step==='end'){requestAnimationFrame(()=>requestAnimationFrame(()=>xSetTilt(XS.win==='l'?22:-22)));setTimeout(()=>{sWin();burst()},900)}
+  if(XS.step==='voucher'||XS.step==='gift'){burst()}}
+function xKey(v){if(!XS||XS.step!=='q')return;const R0=xRound();
+  if(v==='del'){XS.inp=XS.inp.slice(0,-1);$('xin').textContent=XS.inp||'?';return}
+  if(v==='ok'){if(!XS.inp)return;if(+XS.inp===R0.a){sGood();XS.step='pick';XS.bad=0;XS.inp='';xRender()}else{sBad();XS.bad++;XS.inp='';xRender()}return}
+  if(XS.inp.length<4){XS.inp+=v;$('xin').textContent=XS.inp}}
+function xPick(v){if(!XS||XS.step!=='pick'||XS.busy)return;XS.busy=true;
+  if(v==='s')XS.s++;else if(v==='l')XS.l++;
+  for(const b of document.querySelectorAll('.xcards button,#xmas .ghost'))b.disabled=true;
+  document.querySelector(`.xcards .${v==='s'?'sk':'lg'}`)?.classList.add('chosen');
+  tone(v==='='?440:v==='s'?523:659,.25);xSetTilt(xTilt());
+  setTimeout(()=>{XS.busy=false;XS.r++;
+    if(XS.r<XMAS.rounds.length){XS.step='q'}else if(XS.s===XS.l&&!XS.tie){XS.tie=true;XS.step='q'}else XS.step='end';
+    xRender()},1300)}
+function xClose(){$('xmas')?.remove();XS=null;home('map')}
+function xYes(){const P=prof();P.xmas={pick:XS.win,s:XS.s,l:XS.l,date:today()};if(!P.xstar){P.xstar=today();P.dust+=XMAS.dust}
+  const nb=checkBadges(P);save();XS={step:'voucher'};xRender();if(nb.length)toast('Neues Abzeichen: '+nb.map(b=>b.n).join(', '))}
+function xGiftOk(){const P=prof();P.xstar=today();P.dust+=XMAS.dust;const nb=checkBadges(P);save();xClose();toast(`+${XMAS.dust} Sternenstaub`+(nb.length?' · Neues Abzeichen: '+nb.map(b=>b.n).join(', '):''))}
+async function xSave(){const P=prof(),w=XMAS.dest[P.xmas.pick],cv=document.createElement('canvas');cv.width=1200;cv.height=800;const c=cv.getContext('2d');
+  try{await document.fonts.load('800 40px Lexend')}catch(e){}
+  const g=c.createRadialGradient(600,250,50,600,400,800);g.addColorStop(0,'#24338f');g.addColorStop(1,'#0a0f2c');c.fillStyle=g;c.fillRect(0,0,1200,800);
+  for(let i=0;i<120;i++){c.fillStyle=Math.random()<.3?'#ffe9a8':'#ffffff';c.globalAlpha=.3+Math.random()*.7;c.beginPath();c.arc(Math.random()*1200,Math.random()*800,Math.random()*2+.5,0,7);c.fill()}c.globalAlpha=1;
+  c.strokeStyle='#ffd23f';c.lineWidth=8;c.strokeRect(30,30,1140,740);c.lineWidth=2;c.strokeRect(48,48,1104,704);
+  const tail=c.createLinearGradient(600,150,380,40);tail.addColorStop(0,'#fff6c0');tail.addColorStop(1,'rgba(255,124,192,0)');c.fillStyle=tail;c.beginPath();c.moveTo(612,140);c.lineTo(360,40);c.lineTo(340,80);c.lineTo(588,160);c.fill();
+  c.save();c.translate(600,150);c.fillStyle='#ffd23f';c.beginPath();for(let i=0;i<10;i++){const r=i%2?17:42,a=-Math.PI/2+i*Math.PI/5;c.lineTo(Math.cos(a)*r,Math.sin(a)*r)}c.fill();c.restore();
+  c.textAlign='center';const F=(s,w='800')=>`${w} ${s}px Lexend, system-ui, sans-serif`;
+  c.fillStyle='#ffd23f';c.font=F(30);c.fillText('G U T S C H E I N',600,250);
+  c.fillStyle='#f4f6ff';c.font=F(34,'400');c.fillText('für ein Camper-Wochenende im',600,315);
+  c.fillStyle='#ffd23f';c.font=F(w.n.length>18?64:76);c.fillText(w.n,600,410);
+  c.fillStyle='#b7c0f2';c.font=F(26,'400');c.fillText(w.camp,600,470);
+  c.fillStyle='#f4f6ff';c.font=F(38,'600');c.fillText(`Frohe Weihnachten, ${P.name.trim().split(/\s+/)[0]}!`,600,580);c.font=F(30,'400');c.fillText('Deine Eltern',600,630);
+  c.fillStyle='#b7c0f2';c.font=F(22,'400');c.fillText('Einlösbar in der Saison 2027',600,715);
+  const filename=`Gutschein-${w.k.replace(/\s+/g,'-')}.png`;
+  cv.toBlob(b=>{if(!b){toast('Speichern ging nicht. Mach am besten ein Foto vom Bildschirm.');return}
+    if(DL){DL.save({filename,data:b}).then(r=>{if(r?.status==='saved')toast('Gutschein gespeichert')},e=>{if(e?.code!=='declined'&&e?.code!=='rate_limited')toast('Speichern geht hier nicht. Mach am besten ein Foto vom Bildschirm.')});return}
+    if(window.top===window){const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=filename;document.body.appendChild(a);a.click();a.remove();toast('Gutschein gespeichert');return}
+    toast('Speichern geht hier nicht. Mach am besten ein Foto vom Bildschirm.')},'image/png')}
+
 /* ---------- Ereignisse ---------- */
 const ACT={
-  pick:v=>{DB.cur=v;GAL=null;save();home('map')},
+  pick:v=>{DB.cur=v;GAL=null;XFLOWN=false;save();home('map')},
   warm:()=>startRound('warm'),
   export:()=>exportData(false),
   exportall:()=>exportData(true),
@@ -795,6 +978,17 @@ const ACT={
   map:()=>home('map'),
   gal:v=>{const P=prof();v=+v;if(!galOpen(P,v))return;if(!P.seen.includes(v)){hyper(v);return}GAL=v;renderMap();scrollTo(0,0)},
   hyperok:v=>hyperOk(+v),
+  xstar:()=>xStar(),
+  xgo:()=>{XS.step='q';xRender()},
+  xkey:v=>xKey(v),
+  xpick:v=>xPick(v),
+  xyes:()=>xYes(),
+  xagain:()=>{XS={step:'intro',r:0,s:0,l:0,inp:'',bad:0,tie:false,tilt:0};xRender()},
+  xvoucher:()=>{XS={step:'voucher'};xRender()},
+  xsave:()=>xSave(),
+  xclose:()=>xClose(),
+  xgiftok:()=>xGiftOk(),
+  xreset:()=>{const P=prof();delete P.xmas;save();renderMap()},
   level:v=>startRound('lvl',+v),
   blitz:()=>startRound('blitz'),
   fix:()=>startRound('fix'),
@@ -808,6 +1002,7 @@ const ACT={
 };
 document.addEventListener('click',e=>{const t=e.target.closest('[data-act]');if(!t||t.disabled)return;ACT[t.dataset.act]?.(t.dataset.v,t)});
 addEventListener('keydown',e=>{
+  if($('xmas')){if(XS?.step==='q'){if(/^[0-9]$/.test(e.key))xKey(e.key);else if(e.key==='Backspace')xKey('del');else if(e.key==='Enter'){e.preventDefault();xKey('ok')}}return}
   if($('hyper')){if(e.key==='Enter'&&$('hyper').classList.contains('done'))$('hyper').querySelector('.btn').click();return}
   if(!$('modal').hidden){if(e.key==='Escape')closeModal();return}
   if($('s-play').hidden||!RD)return;
