@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Einmaleins-Expedition</title>
-<meta name="claude:search" content="Ein Rechentrainer für das Einmaleins im Weltraum-Look: Man fliegt mit einer Rakete von Planet zu Planet und schaltet Levels der Reihe nach frei, vom kleinen 1×1 über Geteilt-Aufgaben und Rechnen mit Nullen bis zu Punkt vor Strich und Grössen (Längen, Hohlmasse, Zeiten, Gewichte). Mit Sternen, Erfahrungspunkten, Serien, Abzeichen, einer 60-Sekunden-Blitzrunde, einer farbigen 1×1-Tafel und einem Hangar, in dem man Raketenfarben, Begleiter und Tastenfelder freischaltet, mit saisonalen Specials. Beim Öffnen gibt es ein Warm-up mit 10 Aufgaben, und der Spielstand lässt sich als JSON-Datei speichern und wieder laden. Ähnlich wie ein Lernspiel oder Kopfrechentrainer mit Spielerprofilen.">
+<meta name="claude:search" content="Ein Rechentrainer für das Einmaleins im Weltraum-Look: Man fliegt mit einer Rakete von Planet zu Planet und schaltet Levels der Reihe nach frei, vom kleinen 1×1 über Geteilt-Aufgaben und Rechnen mit Nullen bis zu Punkt vor Strich und Grössen (Längen, Hohlmasse, Zeiten, Gewichte). Mit Sternen, Erfahrungspunkten, Serien, Abzeichen, einer 60-Sekunden-Blitzrunde, einer farbigen 1×1-Tafel und einem Hangar, in dem man Raketenfarben, Begleiter und Tastenfelder freischaltet, mit saisonalen Specials. Ein freiwilliges Warm-up mit 10 Aufgaben gibt einmal am Tag Bonus-Sternenstaub, und der Spielstand lässt sich als JSON-Datei speichern und wieder laden. Ähnlich wie ein Lernspiel oder Kopfrechentrainer mit Spielerprofilen.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;600;800&display=swap" rel="stylesheet">
@@ -76,6 +76,8 @@ button.chip{color:var(--mut)}
 .tabs button[aria-selected=true]{background:var(--pan2);color:var(--ink)}
 .mission{display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between;background:var(--pan);border-radius:20px;padding:16px 20px;margin-bottom:8px}
 .mission>div{flex:1 1 240px}
+.mission.warm{background:none;border:2px solid var(--line)}
+.mission.warm p{margin:4px 0 0}
 .bar{height:12px;border-radius:7px;background:var(--bg);overflow:hidden;margin:6px 0 4px}
 #map{position:relative;padding-bottom:20px}
 #mapline{position:absolute;left:0;top:0;pointer-events:none;overflow:visible}
@@ -244,6 +246,7 @@ button.chip{color:var(--mut)}
   </nav>
   <div id="p-map" class="panel">
     <div class="mission" id="mission"></div>
+    <div class="mission warm" id="warm"></div>
     <div id="map"><svg id="mapline"><path id="ml-all"/><path id="ml-done"/></svg><div id="planets"></div></div>
   </div>
   <div id="p-blitz" class="panel" hidden></div>
@@ -603,6 +606,8 @@ const starsHtml=s=>`<span class="stars" aria-label="${s} von 3 Sternen">${[1,2,3
 function renderMap(){const P=prof(),cur=curLevel(),dn=P.daily.date===today()?P.daily.n:0;
   const allDone=LEVELS.every(L=>P.stars[L.id]);
   $('mission').innerHTML=`<div><b>Tagesziel</b><div class="bar"><i style="width:${Math.min(100,dn/GOAL*100)}%"></i></div><small>${dn>=GOAL?'Geschafft! ':''}${Math.min(dn,GOAL)} von ${GOAL} richtigen Antworten heute</small></div><button class="btn" data-act="level" data-v="${cur}">${allDone?LEVELS[cur].n+' wiederholen':'Weiterfliegen: '+LEVELS[cur].n}</button>`;
+  const bon=P.warm!==today();
+  $('warm').innerHTML=`<div><b>Warm-up</b><p class="mut">10 kurze Aufgaben: vor allem 1×1-Aufgaben, die dir noch Mühe machen, und 2 bis 3 zu Punkt vor Strich.${bon?` Heute gibt es ${WARM_BONUS} Sternenstaub Bonus.`:''}</p></div><button class="btn${bon?'':' alt'}" data-act="warm">Aufwärmen</button>`;
   let h='',w=-1;
   LEVELS.forEach((L,i)=>{if(L.w!==w){w=L.w;h+=`<h3 class="world"><span>${WORLDS[w]}</span></h3>`}
     const un=unlocked(P,i),s=P.stars[L.id]||0;
@@ -641,7 +646,7 @@ function buy(id){const P=prof(),k=id[0],it=SHOP[k]?.find(x=>x.id===id);if(!it)re
   P.eq[k]=id;const nb=checkBadges(P);save();renderTop();renderHangar();if(nb.length)toast('Neues Abzeichen: '+nb.map(b=>b.n).join(', '))}
 
 /* ---------- Spielrunde ---------- */
-let RD=null,LAST=null,timerI=null,busy=false;const WARM=new Set(),WARM_BONUS=10;
+let RD=null,LAST=null,timerI=null,busy=false;const WARM_BONUS=10;
 function makeQs(g,n){const out=[],seen=new Set();let t=0;while(out.length<n&&t<300){t++;const q=g();if(seen.has(q.q)&&t<250)continue;seen.add(q.q);out.push(q)}return out}
 function fixQs(){const P=prof(),all=[];for(let a=2;a<=10;a++)for(let b=a;b<=10;b++){const f=P.facts[fk(a,b)];all.push([a,b,(f?f.bad*2-f.s+(f.s<3?1:0):.5)+Math.random()*.6])}
   all.sort((x,y)=>y[2]-x[2]);return all.slice(0,10).map(([a,b])=>{if(Math.random()<.5)[a,b]=[b,a];return Math.random()<.3?divQ(a,b):mulQ(a,b)}).sort(()=>Math.random()-.5)}
@@ -699,7 +704,7 @@ function finish(){clearInterval(timerI);const P=prof(),rd=RD,r0=rankOf(P.xp).i;R
   else if(rd.mode==='blitz'){const best=rd.ok>P.blitz;P.blitz=Math.max(P.blitz,rd.ok);P.rounds++;
     info.title=best?'Neuer Rekord!':'Zeit abgelaufen!';info.sub=`${rd.ok} richtige Antworten in 60 Sekunden.`+(best?'':` Dein Rekord: ${P.blitz}.`);info.cheer=best&&rd.ok>0;
     info.btns.push(['Nochmal','again']);info.btns.push(['Sternenkarte','map',null,'alt'])}
-  else if(rd.mode==='warm'){WARM.add(P.id);P.rounds++;const c=curLevel(),bon=P.warm!==today();if(bon){P.warm=today();P.warms=(P.warms||0)+1;rd.dust+=WARM_BONUS}info.title='Aufgewärmt!';info.sub=`${rd.ok} von ${rd.n} beim ersten Versuch richtig.${bon?` Dafür gibt es heute ${WARM_BONUS} Sternenstaub Bonus.`:''} Jetzt bist du bereit für die Expedition.`;info.cheer=rd.ok>=7;
+  else if(rd.mode==='warm'){P.rounds++;const c=curLevel(),bon=P.warm!==today();if(bon){P.warm=today();P.warms=(P.warms||0)+1;rd.dust+=WARM_BONUS}info.title='Aufgewärmt!';info.sub=`${rd.ok} von ${rd.n} beim ersten Versuch richtig.${bon?` Dafür gibt es heute ${WARM_BONUS} Sternenstaub Bonus.`:''} Jetzt bist du bereit für die Expedition.`;info.cheer=rd.ok>=7;
     info.btns.push([`Weiterfliegen: ${LEVELS[c].n}`,'level',c]);info.btns.push(['Sternenkarte','map',null,'alt'])}
   else{P.repairs++;P.rounds++;info.title='Reparatur abgeschlossen';info.sub=`${rd.ok} von ${rd.n} beim ersten Versuch richtig. Schau auf deiner 1×1-Tafel, welche Felder schon golden sind.`;info.cheer=rd.ok>=7;
     info.btns.push(['Nochmal reparieren','again']);info.btns.push(['Zur 1×1-Tafel','tab','tafel','alt'])}
@@ -737,7 +742,8 @@ $('imp').addEventListener('change',async e=>{const f=e.target.files[0];e.target.
 
 /* ---------- Ereignisse ---------- */
 const ACT={
-  pick:v=>{DB.cur=v;save();const P=prof();if(!WARM.has(v)&&P&&P.rounds>0)startRound('warm');else home('map')},
+  pick:v=>{DB.cur=v;save();home('map')},
+  warm:()=>startRound('warm'),
   export:()=>exportData(false),
   exportall:()=>exportData(true),
   import:()=>$('imp').click(),
