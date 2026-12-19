@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Einmaleins-Expedition</title>
-<meta name="claude:search" content="Ein Rechentrainer für das Einmaleins im Weltraum-Look: Man fliegt mit einer Rakete von Planet zu Planet und schaltet Levels der Reihe nach frei, vom kleinen 1×1 über Geteilt-Aufgaben und Rechnen mit Nullen bis zu Punkt vor Strich. Mit Sternen, Erfahrungspunkten, Serien, Abzeichen, einer 60-Sekunden-Blitzrunde, einer farbigen 1×1-Tafel und einem Hangar, in dem man Raketenfarben und Begleiter freischaltet. Beim Öffnen gibt es ein Warm-up mit 10 Aufgaben, und der Spielstand lässt sich als JSON-Datei speichern und wieder laden. Ähnlich wie ein Lernspiel oder Kopfrechentrainer mit Spielerprofilen.">
+<meta name="claude:search" content="Ein Rechentrainer für das Einmaleins im Weltraum-Look: Man fliegt mit einer Rakete von Planet zu Planet und schaltet Levels der Reihe nach frei, vom kleinen 1×1 über Geteilt-Aufgaben und Rechnen mit Nullen bis zu Punkt vor Strich und Grössen (Längen, Hohlmasse, Zeiten, Gewichte). Mit Sternen, Erfahrungspunkten, Serien, Abzeichen, einer 60-Sekunden-Blitzrunde, einer farbigen 1×1-Tafel und einem Hangar, in dem man Raketenfarben, Begleiter und Tastenfelder freischaltet, mit saisonalen Specials. Beim Öffnen gibt es ein Warm-up mit 10 Aufgaben, und der Spielstand lässt sich als JSON-Datei speichern und wieder laden. Ähnlich wie ein Lernspiel oder Kopfrechentrainer mit Spielerprofilen.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;600;800&display=swap" rel="stylesheet">
@@ -129,6 +129,12 @@ button.chip{color:var(--mut)}
 .item .sw{width:40px;height:40px;border-radius:50%}
 .item .pal{width:40px;height:40px}
 .item small{display:flex;gap:4px;align-items:center}
+.item:disabled{opacity:.55;cursor:default}
+.tag{font-size:12px;font-weight:700;background:var(--acc);color:#2a1204;border-radius:99px;padding:1px 9px}
+.item .sw.kp{border-radius:10px;display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:6px;width:44px;height:44px;box-shadow:inset 0 0 0 2px #ffffff22}
+.sw.kp i{border-radius:4px}
+.orb .flag{position:absolute;right:-8px;top:-18px;width:24px;height:32px;z-index:2}
+#qtext.long{font-size:clamp(26px,6.4vw,46px)}
 .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--gold);color:#3a2800;font-weight:800;padding:12px 20px;border-radius:14px;z-index:20;box-shadow:0 8px 30px #0008;max-width:calc(100% - 32px);text-align:center}
 
 /* Play */
@@ -158,11 +164,16 @@ button.chip{color:var(--mut)}
 #fb.good{color:var(--cy)}#fb.bad{color:#ff8aa0}
 #hint{margin-top:10px;background:var(--bg);border-radius:14px;padding:12px 14px;color:var(--ink);font-size:16px;text-align:left}
 #hint b{color:var(--gold)}
-.pad{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;max-width:440px;margin:16px auto 0}
-.pad button{min-height:64px;font-size:28px;font-weight:800;border-radius:18px;border:0;background:var(--pan2);box-shadow:0 4px 0 #0a1040}
-.pad button:active{transform:translateY(3px);box-shadow:0 1px 0 #0a1040}
+.pad{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;max-width:460px;margin:16px auto 0;padding:10px;border-radius:24px;background:var(--ub,transparent)}
+.pad button{min-height:64px;font-size:28px;font-weight:800;border-radius:18px;border:0;background:var(--kb,var(--pan2));color:var(--kc,var(--ink));box-shadow:0 4px 0 var(--ks,#0a1040)}
+.pad button:active{transform:translateY(3px);box-shadow:0 1px 0 var(--ks,#0a1040)}
+.pad.rb button[data-v="7"],.pad.rb button[data-v="0"]{--kb:linear-gradient(#ff8080,#e05252);--ks:#8f2a2a}
+.pad.rb button[data-v="8"],.pad.rb button[data-v="4"]{--kb:linear-gradient(#ffb766,#e8902f);--ks:#8a5214}
+.pad.rb button[data-v="9"],.pad.rb button[data-v="5"],.pad.rb button[data-v="1"]{--kb:linear-gradient(#ffe36e,#e8c234);--ks:#8a7012}
+.pad.rb button[data-v="6"],.pad.rb button[data-v="2"]{--kb:linear-gradient(#86e39a,#4fbf68);--ks:#24703a}
+.pad.rb button[data-v="3"],.pad.rb button.del{--kb:linear-gradient(#7cc2ff,#3f92e0);--ks:#1d5186}
 .pad .ok{background:var(--acc);color:#2a1204;box-shadow:0 4px 0 #b44a10;font-size:22px}
-.pad .del{font-size:22px;color:var(--mut)}
+.pad .del{font-size:22px}
 
 /* Result */
 .res{max-width:620px;margin:0 auto;text-align:center;padding-top:20px}
@@ -196,6 +207,7 @@ button.chip{color:var(--mut)}
 <linearGradient id="fl-fire" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff6b0"/><stop offset=".45" stop-color="#ffb02f"/><stop offset="1" stop-color="#ff5a1f" stop-opacity="0"/></linearGradient>
 <linearGradient id="fl-blue" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f0fdff"/><stop offset=".45" stop-color="#5ad1ff"/><stop offset="1" stop-color="#3b5bff" stop-opacity="0"/></linearGradient>
 <linearGradient id="fl-rain" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff5470"/><stop offset=".25" stop-color="#ffd23f"/><stop offset=".5" stop-color="#7be08a"/><stop offset=".75" stop-color="#5ad1ff"/><stop offset="1" stop-color="#b98cff" stop-opacity="0"/></linearGradient>
+<linearGradient id="fl-gold" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fffbe0"/><stop offset=".45" stop-color="#ffd23f"/><stop offset="1" stop-color="#ff9a1f" stop-opacity="0"/></linearGradient>
 </defs>
 <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 1.8l3 6.5 7.1.8-5.3 4.8 1.5 7L12 17.3l-6.3 3.6 1.5-7L1.9 9.1 9 8.3Z"/></symbol>
 <symbol id="i-fl" viewBox="0 0 24 24"><path d="M12 1.5c1 4.2 6.5 6.4 6.5 12.6a6.5 6.5 0 0 1-13 0c0-3.2 2-5.4 3.2-6.4 0 2.2 1 3.4 2.3 3.4 0-3.3-1-6.4 1-9.6Z"/></symbol>
@@ -209,7 +221,7 @@ button.chip{color:var(--mut)}
   <div class="hero">
     <div>
       <h1>Einmaleins-Expedition</h1>
-      <p>Fliege mit deiner Rakete von Planet zu Planet: vom kleinen 1×1 über Geteilt-Aufgaben und Rechnen mit grossen Zahlen bis zu Punkt vor Strich.</p>
+      <p>Fliege mit deiner Rakete von Planet zu Planet: vom kleinen 1×1 über Geteilt-Aufgaben und Rechnen mit grossen Zahlen bis zu Punkt vor Strich und zum Umrechnen von Grössen.</p>
       <div id="plist"></div>
       <form id="newf" autocomplete="off">
         <label for="newname">Neues Profil anlegen</label>
@@ -300,8 +312,10 @@ let DB={profiles:[],cur:null,sound:true};
 const load=()=>{try{const s=localStorage.getItem(KEY);if(s)return JSON.parse(s)}catch(e){}return null};
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(DB))}catch(e){}};
 const prof=()=>DB.profiles.find(p=>p.id===DB.cur);
-function newProfile(name){return{id:'p'+Date.now().toString(36)+R(100,999),name,xp:0,dust:0,stars:{},facts:{},best:0,total:0,blitz:0,rounds:0,repairs:0,days:{last:'',streak:0},daily:{date:'',n:0},badges:[],own:['c-white','p-none','t-fire'],eq:{c:'c-white',p:'p-none',t:'t-fire'}}}
-const fix=p=>Object.assign(newProfile(p.name),p);
+function newProfile(name){return{id:'p'+Date.now().toString(36)+R(100,999),name,xp:0,dust:0,stars:{},facts:{},best:0,total:0,blitz:0,rounds:0,repairs:0,days:{last:'',streak:0},daily:{date:'',n:0},warm:'',flags:{},badges:[],own:['c-white','p-none','t-fire','k-std'],eq:{c:'c-white',p:'p-none',t:'t-fire',k:'k-std'}}}
+/* Jeder Planet behält die Flagge in der Raketenfarbe, mit der man ihn zum ersten Mal erreicht hat */
+function stampFlags(P){for(const id in P.stars)if(P.stars[id]>0&&!P.flags[id])P.flags[id]=P.eq.c}
+function fix(p){const n=Object.assign(newProfile(p.name),p);n.eq=Object.assign(newProfile('').eq,p.eq||{});n.flags=Object.assign({},p.flags||{});n.own=[...(p.own||newProfile('').own)];if(!n.own.includes('k-std'))n.own.push('k-std');stampFlags(n);return n}
 
 /* ---------- 1×1-Kernaufgaben (adaptiv) ---------- */
 const TEN=[1,2,3,4,5,6,7,8,9,10], CORE=[2,3,4,5,6,7,8,9];
@@ -368,7 +382,79 @@ function gPH(){const[a,b]=fact(CORE,CORE),p=a*b*10,T=`${a} · ${b*10}`,t=R(0,2);
   else{const n=Math.ceil((p+10)/100)*100+R(0,3)*100;q=`${n} − ${T}`;v=n-p;h=`${n} − ${p} = ${v}`}
   return Q(q,v,fk(a,b),`Punkt vor Strich: zuerst <b>${T} = ${p}</b> (${a} · ${b} = ${a*b}, eine Null anhängen). Dann ${h}`)}
 const WARM_PVS=[gP1(false),gP1(true),gP2,gPH,gPH];
-const WORLDS=['Einmaleins-Nebel','Geteilt-Galaxie','Nullen-System','Punkt-vor-Strich-Haufen','Meister-Station'];
+/* ---------- Grössen: Längen, Hohlmasse, Zeiten, Gewichte ---------- */
+/* Umrechnen ganzer Einheiten: [gross, klein, Faktor]. Zahlen bewusst klein. */
+const nUnit=()=>Math.random()<.75?R(2,9):pick([12,15,20,25,30,40,50]);
+const conv=pairs=>()=>{const[b,s,f]=pick(pairs),n=nUnit(),v=n*f;
+  return Math.random()<.6
+    ?Q(`${n} ${b} = □ ${s}`,v,[],`1 ${b} = ${fmt(f)} ${s}. Also ${n} · ${fmt(f)} = ${fmt(v)} → ${fmt(v)} ${s}`)
+    :Q(`${fmt(v)} ${s} = □ ${b}`,n,[],`${fmt(f)} ${s} = 1 ${b}. Also ${fmt(v)} : ${fmt(f)} = ${n} → ${n} ${b}`)};
+/* Gemischte Schreibweise: 2 m 40 cm = □ cm und zurück */
+const mixU=(b,s,f,rest)=>()=>{const a=R(1,f>=1000?5:9),r=pick(rest),v=a*f+r;
+  return Math.random()<.65
+    ?Q(`${a} ${b} ${r} ${s} = □ ${s}`,v,[],`${a} ${b} = ${fmt(a*f)} ${s}, dazu ${r} ${s} → ${fmt(v)} ${s}`)
+    :Q(`${fmt(v)} ${s} = ${a} ${b} □ ${s}`,r,[],`${fmt(a*f)} ${s} sind ${a} ${b}. Es bleiben ${fmt(v)} − ${fmt(a*f)} = ${r} ${s}`)};
+const steps=(from,to,by)=>{const o=[];for(let x=from;x<=to;x+=by)o.push(x);return o};
+/* 1×1 mit Einheit: 7 · 8 cm = □ mm */
+const mulU=(b,s,f)=>()=>{const[a,c]=fact(CORE,CORE),p=a*c;
+  return Q(`${a} · ${c} ${b} = □ ${s}`,p*f,fk(a,c),`Zuerst ${a} · ${c} = ${p}, also ${p} ${b}. 1 ${b} = ${fmt(f)} ${s} → ${fmt(p*f)} ${s}`)};
+/* Rest bis zur ganzen Einheit: 1 m − 35 cm = □ cm */
+const restU=(b,s,f,by)=>()=>{const c=R(1,f/by-1)*by;
+  return Q(`1 ${b} − ${c} ${s} = □ ${s}`,f-c,[],`1 ${b} = ${fmt(f)} ${s}. Dann ${fmt(f)} − ${c} = ${f-c}`)};
+/* Mehrere gleiche Stücke: 6 · 300 g = □ g */
+const timesU=(s,z)=>()=>{const[a,c]=fact(CORE,CORE),v=a*c*z;
+  return Q(`${a} · ${c*z} ${s} = □ ${s}`,v,fk(a,c),zh(`${a} · ${c} = ${a*c}`,String(z).length-1,v)+` ${s}`)};
+/* Verteilen: 2400 g : 6 = □ g */
+const divU=(s,z)=>()=>{const[a,c]=fact(CORE,CORE,false),t=a*c*z;
+  return Q(`${fmt(t)} ${s} : ${a} = □ ${s}`,c*z,fk(a,c),`Kernaufgabe: ${a*c} : ${a} = ${c}. ${z>1?(z===10?'Die Null kommt dazu':'Die Nullen kommen dazu')+' → ':''}${fmt(c*z)} ${s}`)};
+/* Halbe gibt ganze Einheiten: 6 · 500 g = □ kg */
+const halfU=(b,s,f)=>()=>{const a=pick([2,4,6,8,10]),h=f/2;
+  return Q(`${a} · ${fmt(h)} ${s} = □ ${b}`,a/2,[],`${fmt(h)} ${s} ist ein halbes ${b}. ${a} Halbe sind ${a/2} ${b}`)};
+
+const L_PAIRS=[['m','cm',100],['m','dm',10],['dm','cm',10],['cm','mm',10],['km','m',1000]];
+const gL1=conv(L_PAIRS);
+const gL2=()=>pick([mixU('m','cm',100,steps(10,90,5)),mixU('m','cm',100,steps(10,90,5)),mixU('dm','cm',10,steps(1,9,1)),mixU('km','m',1000,steps(100,900,100).concat([250,750]))])();
+const gL3=()=>pick([mulU('cm','mm',10),mulU('m','dm',10),restU('m','cm',100,5),timesU('cm',10),halfU('km','m',1000)])();
+
+const V_PAIRS=[['l','dl',10],['l','cl',100],['l','ml',1000],['dl','ml',100],['hl','l',100]];
+const gV1=conv(V_PAIRS);
+const gV2=()=>pick([mixU('l','dl',10,steps(1,9,1)),mixU('l','ml',1000,steps(100,900,100).concat([250,750])),mixU('hl','l',100,steps(10,90,10))])();
+function glas(){const[a,c]=fact(CORE,[1,2,3,4,5],false),v=a*c;
+  return Math.random()<.5
+    ?Q(`${a} Gläser à ${c} dl = □ dl`,v,fk(a,c),`${a} · ${c} = ${v} → ${v} dl`)
+    :Q(`${v} dl auf ${a} Gläser = □ dl pro Glas`,c,fk(a,c),`Kernaufgabe: ${v} : ${a} = ${c}, weil ${a} · ${c} = ${v}`)}
+const gV3=()=>pick([glas,glas,restU('l','dl',10,1),restU('l','ml',1000,50),timesU('ml',10),halfU('l','dl',10)])();
+
+/* Zeiten: kein Zehnersystem, darum eigene Faktoren */
+const T_PAIRS=[['h','min',60,[2,3,4,5,6,7,8,9,10]],['min','s',60,[2,3,4,5,6,7,8,9,10]],['Tage','h',24,[1,2,3,4]],['Wochen','Tage',7,[2,3,4,5,6,7,8,9]],['Jahre','Monate',12,[1,2,3,4,5]]];
+const ONE={h:'1 h',min:'1 min',Tage:'1 Tag',Wochen:'1 Woche',Jahre:'1 Jahr'};
+const one=(b,n)=>n===1?ONE[b]:`${n} ${b}`;
+function gT1(){const[b,s,f,ns]=pick(T_PAIRS),n=pick(ns),v=n*f,k=f===60&&n<10?fk(6,n):f===7?fk(7,n):[];
+  const core=f===60?`${n} · 6 = ${n*6}, eine Null anhängen`:`${n} · ${f} = ${v}`;
+  return Math.random()<.6
+    ?Q(`${one(b,n)} = □ ${s}`,v,k,`${ONE[b]} = ${f} ${s}. ${core} → ${v} ${s}`)
+    :Q(`${v} ${s} = □ ${n===1?ONE[b].slice(2):b}`,n,k,`${ONE[b]} = ${f} ${s}. Wie oft hat ${f} Platz in ${v}? ${n} · ${f} = ${v} → ${n}`)}
+const FRAC=[['¼ h',15],['½ h',30],['¾ h',45],['1 ½ h',90],['2 ½ h',150],['1 ¼ h',75],['½ min',30]];
+function gT2(){const t=R(0,3);
+  if(t===0){const[q,v]=pick(FRAC);return Q(`${q} = □ ${q.endsWith('min')?'s':'min'}`,v,[],q.endsWith('min')?'1 min = 60 s, die Hälfte davon sind 30 s':`1 h = 60 min. ½ h = 30 min, ¼ h = 15 min, ¾ h = 45 min → ${v} min`)}
+  if(t===3){const a=R(1,3),r=pick(steps(5,55,5)),v=a*60+r;return Q(`${v} min = ${a} h □ min`,r,[],`${a} h = ${a*60} min. Es bleiben ${v} − ${a*60} = ${r} min`)}
+  const a=R(1,3),r=pick(steps(5,55,5)),u=t===1?['h','min']:['min','s'],v=a*60+r;
+  return Q(`${a} ${u[0]} ${r} ${u[1]} = □ ${u[1]}`,v,[],`${a} ${u[0]} = ${a*60} ${u[1]}, dazu ${r} ${u[1]} → ${v} ${u[1]}`)}
+const clk=m=>`${Math.floor(m/60)}.${String(m%60).padStart(2,'0')}\u00a0Uhr`;
+function gT3(){const s=R(7,16)*60+R(1,11)*5,d=pick([pick(steps(10,55,5)),pick(steps(15,55,5)),pick(steps(65,120,5))]),e=s+d;
+  const toH=60-s%60,h=Math.floor(e/60)-Math.floor(s/60);
+  let hint;
+  if(h===0)hint=`${clk(e)} − ${clk(s)}: ${e%60} − ${s%60} = ${d} min`;
+  else{const pt=[toH];if(h>1)pt.push((h-1)*60);if(e%60)pt.push(e%60);
+    hint=`Bis zur vollen Stunde ${clk(Math.floor(s/60)*60+60)}: ${toH} min.${h>1?` Dann ${h-1} · 60 = ${(h-1)*60} min bis ${clk(Math.floor(e/60)*60)}.`:''}${e%60?` Dann bis ${clk(e)}: ${e%60} min.`:''} Zusammen ${pt.length>1?pt.join(' + ')+' = ':''}${d} min`}
+  return Q(`${clk(s)} bis ${clk(e)} = □ min`,d,[],hint)}
+
+const W_PAIRS=[['kg','g',1000],['kg','g',1000],['t','kg',1000],['g','mg',1000]];
+function gW1(){if(Math.random()<.2){const[q,v]=pick([['½ kg',500],['¼ kg',250],['¾ kg',750],['½ t',500]]);return Q(`${q} = □ ${q.endsWith('t')?'kg':'g'}`,v,[],`1 ${q.slice(-2).trim()} = 1000 ${q.endsWith('t')?'kg':'g'}. Die Hälfte ist 500, ein Viertel 250, drei Viertel 750`)}return conv(W_PAIRS)()}
+const gW2=()=>pick([mixU('kg','g',1000,steps(100,900,100).concat([250,750,50])),mixU('kg','g',1000,steps(100,900,100)),mixU('t','kg',1000,steps(100,900,100))])();
+const gW3=()=>pick([timesU('g',100),divU('g',100),halfU('kg','g',1000),restU('kg','g',1000,50),timesU('kg',10)])();
+const GROE=[gL1,gL2,gL3,gV1,gV2,gV3,gT1,gT2,gT3,gW1,gW2,gW3];
+const WORLDS=['Einmaleins-Nebel','Geteilt-Galaxie','Nullen-System','Punkt-vor-Strich-Haufen','Meister-Station','Längen-Gürtel','Hohlmass-Wolke','Zeit-Strudel','Gewichts-Riesen'];
 const LEVELS=[
   {id:'m1',w:0,n:'Lumo',  t:'Reihen 1, 2, 5, 10',          h:200,g:gMul([1,2,5,10])},
   {id:'m2',w:0,n:'Brixa', t:'Reihen 3 und 4',               h:20, g:gMul([3,4],[2,5,10])},
@@ -387,13 +473,26 @@ const LEVELS=[
   {id:'p2',w:3,n:'Haldo', t:'Mit geteilt: 36 : 4 + 7',       h:40, g:gP1(true)},
   {id:'p3',w:3,n:'Ultra', t:'Doppelt: 3 · 4 + 5 · 6',        h:290,g:gP2},
   {id:'x1',w:4,n:'Omega', t:'Meisterprüfung, 15 Aufgaben',   h:50, len:15,g:()=>pick(LEVELS.filter(L=>L.w<4)).g()},
+  {id:'l1',w:5,n:'Meto',  t:'Umrechnen: 3 m = 300 cm',       h:185,g:gL1},
+  {id:'l2',w:5,n:'Zenti', t:'Gemischt: 2 m 40 cm = 240 cm',  h:205,g:gL2},
+  {id:'l3',w:5,n:'Kilor', t:'Rechnen: 7 · 8 cm = 560 mm',    h:225,g:gL3},
+  {id:'v1',w:6,n:'Litra', t:'Umrechnen: 2 l = 20 dl',        h:175,g:gV1},
+  {id:'v2',w:6,n:'Flasko',t:'Gemischt: 1 l 5 dl = 15 dl',    h:160,g:gV2},
+  {id:'v3',w:6,n:'Aquon', t:'Rechnen: 6 Gläser à 3 dl',      h:195,g:gV3},
+  {id:'t1',w:7,n:'Chrono',t:'Umrechnen: 3 h = 180 min',      h:280,g:gT1},
+  {id:'t2',w:7,n:'Minuta',t:'Gemischt: 1 h 15 min, ¾ h',     h:300,g:gT2},
+  {id:'t3',w:7,n:'Tempo', t:'Zeitspannen: 8.40 bis 9.15 Uhr',h:320,g:gT3},
+  {id:'k1',w:8,n:'Grava', t:'Umrechnen: 4 kg = 4000 g',      h:30, g:gW1},
+  {id:'k2',w:8,n:'Tonna', t:'Gemischt: 2 kg 300 g = 2300 g', h:15, g:gW2},
+  {id:'k3',w:8,n:'Libra', t:'Rechnen: 6 · 300 g',            h:45, g:gW3},
+  {id:'gx',w:8,n:'Atlas', t:'Grössen-Prüfung, 15 Aufgaben',  h:55, len:15,g:()=>pick(GROE)()},
 ];
 const unlocked=(P,i)=>i===0||(P.stars[LEVELS[i-1].id]||0)>=1;
 const starCount=P=>LEVELS.reduce((s,L)=>s+(P.stars[L.id]||0),0);
 function curLevel(){const P=prof();let c=LEVELS.findIndex((L,i)=>unlocked(P,i)&&!P.stars[L.id]);if(c<0)c=LEVELS.length-1;return c}
 
 /* ---------- Ränge, Abzeichen, Hangar ---------- */
-const RANKS=[[0,'Startrampe'],[250,'Umlaufbahn'],[700,'Mondlandung'],[1500,'Marsmission'],[3000,'Jupiter-Kurs'],[5000,'Sternenflotte'],[8000,'Galaxie-Legende']];
+const RANKS=[[0,'Startrampe'],[250,'Umlaufbahn'],[700,'Mondlandung'],[1500,'Marsmission'],[3000,'Jupiter-Kurs'],[5000,'Sternenflotte'],[8000,'Galaxie-Legende'],[12000,'Universums-Kapitän']];
 function rankOf(xp){let i=0;while(i+1<RANKS.length&&xp>=RANKS[i+1][0])i++;const lo=RANKS[i][0],nx=RANKS[i+1]?.[0];return{i,n:RANKS[i][1],next:nx,pct:nx?Math.round((xp-lo)/(nx-lo)*100):100}}
 const rowDone=(P,r)=>TEN.every(b=>status(P.facts[fk(r,b)])===3);
 const worldDone=(P,w)=>LEVELS.filter(L=>L.w===w).every(L=>(P.stars[L.id]||0)>=1);
@@ -413,23 +512,61 @@ const BADGES=[
   {id:'b-w1',   s:'G',  n:'Teilungs-Pilot',   d:'Alle Planeten der Geteilt-Galaxie',     c:P=>worldDone(P,1)},
   {id:'b-w2',   s:'0',  n:'Nullen-Held',      d:'Alle Planeten im Nullen-System',        c:P=>worldDone(P,2)},
   {id:'b-w3',   s:'P',  n:'Punkt-vor-Strich', d:'Alle Planeten im Punkt-vor-Strich-Haufen',c:P=>worldDone(P,3)},
+  {id:'b-w4',   s:'M',  n:'Meisterpilot',     d:'Die Meisterprüfung bestanden',           c:P=>worldDone(P,4)},
+  {id:'b-w5',   s:'m',  n:'Längen-Profi',     d:'Alle Planeten im Längen-Gürtel',         c:P=>worldDone(P,5)},
+  {id:'b-w6',   s:'l',  n:'Hohlmass-Profi',   d:'Alle Planeten in der Hohlmass-Wolke',    c:P=>worldDone(P,6)},
+  {id:'b-w7',   s:'h',  n:'Zeit-Profi',       d:'Alle Planeten im Zeit-Strudel',          c:P=>worldDone(P,7)},
+  {id:'b-w8',   s:'kg', n:'Gewichts-Profi',   d:'Alle Planeten bei den Gewichts-Riesen',  c:P=>worldDone(P,8)},
+  {id:'b-flag', s:'F',  n:'Flaggensammler',   d:'Flaggen in 3 verschiedenen Farben',      c:P=>new Set(Object.values(P.flags)).size>=3},
+  {id:'b-spec', s:'S',  n:'Special',          d:'Ein Special aus dem Hangar gekauft',     c:P=>P.own.some(id=>Object.values(SHOP).flat().find(x=>x.id===id)?.when)},
+  {id:'b-warm', s:'W',  n:'Gut aufgewärmt',   d:'An 5 Tagen das Warm-up gemacht',         c:P=>(P.warms||0)>=5},
   {id:'b-tafel',s:'★',  n:'Goldene Tafel',    d:'Das ganze 1×1 gemeistert',              c:P=>TEN.every(r=>rowDone(P,r))},
   {id:'b-bl15', s:'15', n:'Blitzstart',       d:'15 richtige in einer Blitzrunde',       c:P=>P.blitz>=15},
   {id:'b-bl25', s:'25', n:'Lichtgeschwindigkeit',d:'25 richtige in einer Blitzrunde',    c:P=>P.blitz>=25},
   {id:'b-fix',  s:'R',  n:'Mechanikerin oder Mechaniker',d:'Eine Reparatur-Mission geflogen',c:P=>P.repairs>=1},
-  {id:'b-shop', s:'H',  n:'Neues Design',     d:'Etwas im Hangar freigeschaltet',        c:P=>P.own.length>3},
+  {id:'b-shop', s:'H',  n:'Neues Design',     d:'Etwas im Hangar freigeschaltet',        c:P=>P.own.length>4},
 ];
 function checkBadges(P){const nb=BADGES.filter(b=>!P.badges.includes(b.id)&&b.c(P));nb.forEach(b=>P.badges.push(b.id));return nb}
+/* Hangar. Freischaltung: r = ab Rang (Index in RANKS), a = wenn diese Welt fertig ist (Index in WORLDS).
+   Specials: when = [von, bis] als 'MM-TT', nur in dieser Zeit im Hangar; gekauft bleibt es für immer. */
 const SHOP={
-  c:[{id:'c-white',n:'Polarweiss',p:0,b:'#eef1ff',f:'#ff5470'},{id:'c-orange',n:'Marsorange',p:40,b:'#ff8a3d',f:'#27306b'},{id:'c-cyan',n:'Eisblau',p:60,b:'#6fd8ff',f:'#ffd23f'},{id:'c-pink',n:'Nebelpink',p:90,b:'#ff7cc0',f:'#4b2a86'},{id:'c-gold',n:'Sonnengold',p:200,b:'#ffd23f',f:'#d6453b'}],
-  p:[{id:'p-none',n:'Allein',p:0},{id:'p-alien',n:'Alien Zorp',p:60},{id:'p-robot',n:'Roboter Bit',p:100},{id:'p-cat',n:'Astro-Katze',p:140}],
-  t:[{id:'t-fire',n:'Feuer',p:0},{id:'t-blue',n:'Plasma',p:70},{id:'t-rain',n:'Regenbogen',p:160}]
+  c:[{id:'c-white',n:'Polarweiss',p:0,b:'#eef1ff',f:'#ff5470'},{id:'c-orange',n:'Marsorange',p:40,b:'#ff8a3d',f:'#27306b'},{id:'c-cyan',n:'Eisblau',p:60,b:'#6fd8ff',f:'#ffd23f'},{id:'c-pink',n:'Nebelpink',p:90,b:'#ff7cc0',f:'#4b2a86'},
+     {id:'c-mint',n:'Minze',p:120,a:1,b:'#7be0c0',f:'#27306b'},{id:'c-gold',n:'Sonnengold',p:200,b:'#ffd23f',f:'#d6453b'},{id:'c-lila',n:'Galaxie-Lila',p:250,r:4,b:'#8f6ae0',f:'#ffd23f'},{id:'c-silber',n:'Silberpfeil',p:400,a:4,b:'#c9d1f0',f:'#3b5bff'},
+     {id:'c-tanne',n:'Tannengrün',p:100,when:['12-01','01-06'],till:'bis 6. Januar',b:'#2f9e5a',f:'#e8414b'},
+     {id:'c-narr',n:'Narrenbunt',p:100,when:['02-01','03-10'],till:'bis 10. März',b:'#9b5cff',f:'#ffd23f'},
+     {id:'c-bluete',n:'Kirschblüte',p:100,when:['03-20','04-30'],till:'bis 30. April',b:'#ffc2dc',f:'#4f9a62'},
+     {id:'c-melone',n:'Wassermelone',p:100,when:['06-15','08-31'],till:'bis 31. August',b:'#5fd47a',f:'#ff5470'},
+     {id:'c-kuerbis',n:'Kürbis',p:100,when:['10-01','11-05'],till:'bis 5. November',b:'#ff8a1f',f:'#3a2a14'}],
+  p:[{id:'p-none',n:'Allein',p:0},{id:'p-alien',n:'Alien Zorp',p:60},{id:'p-robot',n:'Roboter Bit',p:100},{id:'p-cat',n:'Astro-Katze',p:140},{id:'p-stern',n:'Sternchen Lux',p:180,a:2}],
+  t:[{id:'t-fire',n:'Feuer',p:0,g:'#fff6b0,#ff7a2f'},{id:'t-blue',n:'Plasma',p:70,g:'#f0fdff,#5ad1ff,#3b5bff'},{id:'t-rain',n:'Regenbogen',p:160,g:'#ff5470,#ffd23f,#7be08a,#5ad1ff,#b98cff'},{id:'t-gold',n:'Goldstrahl',p:300,r:5,g:'#fffbe0,#ffd23f,#ff9a1f'}],
+  k:[{id:'k-std',n:'Standard',p:0},
+     {id:'k-nacht',n:'Nachtschwarz',p:50,u:'linear-gradient(160deg,#141a3f,#090c22)',kb:'linear-gradient(#2a3270,#1a2050)',kc:'#e8ecff',ks:'#05081d'},
+     {id:'k-mars',n:'Marsrot',p:90,u:'linear-gradient(160deg,#6b2a1c,#3d140c)',kb:'linear-gradient(#ff9a6b,#e0643a)',kc:'#2a0d04',ks:'#7a2a12'},
+     {id:'k-eis',n:'Eiskristall',p:130,u:'linear-gradient(160deg,#cdeeff,#7fc6ec)',kb:'linear-gradient(#ffffff,#d5efff)',kc:'#103a5a',ks:'#5a9cc4'},
+     {id:'k-lineal',n:'Lineal',p:200,a:5,u:'repeating-linear-gradient(90deg,#3a2a1088 0 2px,#0000 2px 12px),linear-gradient(#f2d27a,#d9b04a)',kb:'linear-gradient(#fff8e0,#f0dca0)',kc:'#3a2a10',ks:'#9a7a30'},
+     {id:'k-regen',n:'Regenbogen',p:250,r:2,rb:true,u:'linear-gradient(125deg,#5a2a6e,#1d2a6b)',kc:'#15181d'},
+     {id:'k-gold',n:'Goldkonsole',p:350,r:4,u:'linear-gradient(160deg,#7a5a10,#3d2c05)',kb:'linear-gradient(#ffe27a,#e8b923)',kc:'#3a2a00',ks:'#8a6a0e'},
+     {id:'k-winter',n:'Winterzauber',p:120,when:['12-01','01-06'],till:'bis 6. Januar',u:'radial-gradient(circle at 30% 30%,#ffffff70 1.5px,#0000 2.5px) 0 0/34px 34px,radial-gradient(circle at 70% 75%,#ffffff50 1px,#0000 2px) 0 0/22px 22px,linear-gradient(160deg,#1f5c3e,#123826 55%,#0b2418)',kb:'linear-gradient(#e0524a,#a82a24)',kc:'#fff6e6',ks:'#5c1310'},
+     {id:'k-konfetti',n:'Konfetti',p:120,when:['02-01','03-10'],till:'bis 10. März',u:'radial-gradient(circle at 20% 30%,#ffd447 2px,#0000 3px) 0 0/31px 29px,radial-gradient(circle at 70% 60%,#ff5fd2 2px,#0000 3px) 0 0/27px 33px,radial-gradient(circle at 45% 85%,#5fd6ff 2px,#0000 3px) 0 0/35px 25px,linear-gradient(160deg,#3b2457,#24163a 55%,#170e26)',kb:'linear-gradient(#ffe066,#e8b923)',kc:'#24163a',ks:'#7a5a0e'},
+     {id:'k-bluete',n:'Blütenzeit',p:120,when:['03-20','04-30'],till:'bis 30. April',u:'radial-gradient(circle at 30% 30%,#ffd1e6 2.5px,#0000 3.5px) 0 0/30px 30px,radial-gradient(circle at 75% 70%,#ffffff99 1.5px,#0000 2.5px) 0 0/24px 24px,linear-gradient(160deg,#5c9a5a,#3e7541 55%,#2b5530)',kb:'linear-gradient(#ffc2dc,#f08cb8)',kc:'#3a1428',ks:'#9c4a70'},
+     {id:'k-sommer',n:'Sommerferien',p:120,when:['06-15','08-31'],till:'bis 31. August',u:'linear-gradient(180deg,#5fc8f0,#2a8fc4 55%,#1d6c9a 70%,#e9cf8f 70%,#d9b86a)',kb:'linear-gradient(#fff3c4,#f0d37a)',kc:'#1d4a66',ks:'#a8862c'},
+     {id:'k-herbst',n:'Herbstnacht',p:120,when:['10-01','11-05'],till:'bis 5. November',u:'radial-gradient(circle at 25% 35%,#ff9a3c66 2px,#0000 3px) 0 0/32px 32px,linear-gradient(160deg,#2d2238,#1b1424 55%,#110c17)',kb:'linear-gradient(#ffa64d,#e0701f)',kc:'#2a1204',ks:'#7a3a0a'}]
 };
+const RBK=['#ff8080','#ffe36e','#86e39a','#7cc2ff'];
+const inSeason=it=>{if(!it.when)return true;const d=today().slice(5),[f,t]=it.when;return f<=t?d>=f&&d<=t:d>=f||d<=t};
+const avail=(P,it)=>(it.r==null||rankOf(P.xp).i>=it.r)&&(it.a==null||worldDone(P,it.a))&&inSeason(it);
+const needText=it=>!inSeason(it)?'Gerade nicht erhältlich':it.r!=null?`Ab Rang ${RANKS[it.r][1]}`:`${WORLDS[it.a]} fertig`;
+const shopItem=(k,id)=>SHOP[k].find(x=>x.id===id)||SHOP[k][0];
+function applyPad(eq){const k=shopItem('k',eq.k),pad=document.querySelector('.pad');
+  for(const[v,x]of[['--ub',k.u],['--kb',k.kb],['--kc',k.kc],['--ks',k.ks]])x?pad.style.setProperty(v,x):pad.style.removeProperty(v);
+  pad.classList.toggle('rb',!!k.rb)}
+function flagSvg(c){const it=shopItem('c',c);return `<svg class="flag" viewBox="0 0 24 32" aria-hidden="true"><path d="M3 2v29" stroke="#e8ecff" stroke-width="2.5" stroke-linecap="round"/><path d="M4 3h17l-4 5 4 5H4Z" fill="${it.b}" stroke="${it.f}" stroke-width="1.5"/></svg>`}
 function rocketSvg(eq){const c=SHOP.c.find(x=>x.id===eq.c)||SHOP.c[0],t=(eq.t||'t-fire').slice(2);
   return `<svg class="rk" viewBox="0 0 60 124" aria-hidden="true"><path class="flame" d="M21 92Q30 126 39 92Z" fill="url(#fl-${t})"/><path d="M19 64L4 96l15-4Z" fill="${c.f}"/><path d="M41 64l15 32-15-4Z" fill="${c.f}"/><path d="M30 4C47 22 46 62 42 94H18C14 62 13 22 30 4Z" fill="${c.b}"/><path d="M30 4C47 22 46 62 42 94H33C37 62 38 22 30 4Z" fill="#000" opacity=".15"/><path d="M30 4c7 7 11 14 13 23H17c2-9 6-16 13-23Z" fill="${c.f}"/><circle cx="30" cy="47" r="8.5" fill="#5ad1ff" stroke="#27306b" stroke-width="3"/><circle cx="27" cy="44" r="2.6" fill="#fff" opacity=".85"/><path d="M25 94h10l-1 5h-8Z" fill="#27306b"/></svg>`}
 function palSvg(id){
   if(id==='p-alien')return `<svg class="pal" viewBox="0 0 40 40" aria-hidden="true"><path d="M14 11 9 3M26 11l5-8" stroke="#7be08a" stroke-width="2"/><circle cx="9" cy="3" r="2.5" fill="#ffd23f"/><circle cx="31" cy="3" r="2.5" fill="#ffd23f"/><ellipse cx="20" cy="23" rx="14" ry="13" fill="#7be08a"/><ellipse cx="24" cy="25" rx="10" ry="10" fill="#000" opacity=".1"/><ellipse cx="14" cy="21" rx="4" ry="5" fill="#10153a"/><ellipse cx="26" cy="21" rx="4" ry="5" fill="#10153a"/><circle cx="15" cy="19" r="1.3" fill="#fff"/><circle cx="27" cy="19" r="1.3" fill="#fff"/><path d="M15 30q5 3 10 0" stroke="#10153a" stroke-width="2" fill="none"/></svg>`;
   if(id==='p-robot')return `<svg class="pal" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 9V4" stroke="#c9d1f0" stroke-width="2"/><circle cx="20" cy="3.5" r="3" fill="#ff5470"/><rect x="6" y="9" width="28" height="24" rx="6" fill="#c9d1f0"/><rect x="20" y="9" width="14" height="24" rx="6" fill="#000" opacity=".1"/><rect x="11" y="15" width="7" height="6" rx="2" fill="#5ad1ff"/><rect x="22" y="15" width="7" height="6" rx="2" fill="#5ad1ff"/><path d="M13 27h14" stroke="#27306b" stroke-width="2" stroke-dasharray="2 2"/><rect x="2" y="17" width="4" height="8" rx="2" fill="#8f9bd0"/><rect x="34" y="17" width="4" height="8" rx="2" fill="#8f9bd0"/></svg>`;
+  if(id==='p-stern')return `<svg class="pal" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="21" r="17" fill="#ffd23f" opacity=".18"/><path d="M20 3l4.9 10.6 11.6 1.3-8.6 7.9 2.4 11.4L20 28.4 9.7 34.2l2.4-11.4-8.6-7.9 11.6-1.3Z" fill="#ffd23f" stroke="#ffae00" stroke-width="1.5" stroke-linejoin="round"/><circle cx="16.5" cy="19.5" r="1.7" fill="#5a3a00"/><circle cx="23.5" cy="19.5" r="1.7" fill="#5a3a00"/><path d="M17 24q3 2.4 6 0" stroke="#5a3a00" stroke-width="1.6" fill="none" stroke-linecap="round"/></svg>`;
   if(id==='p-cat')return `<svg class="pal" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="21" r="18" fill="#5ad1ff" opacity=".25" stroke="#e8fbff" stroke-width="2"/><path d="M10 20 11 9l7 6M30 20 29 9l-7 6" fill="#ff9a3d"/><circle cx="20" cy="23" r="10" fill="#ff9a3d"/><circle cx="16" cy="22" r="1.8" fill="#10153a"/><circle cx="24" cy="22" r="1.8" fill="#10153a"/><path d="M19 26h2l-1 1.4Z" fill="#ff5470"/><path d="M8 25h6M8 28l6-1M32 25h-6M32 28l-6-1" stroke="#fff" stroke-width="1"/><path d="M8 9q6-5 12-5" stroke="#fff" stroke-width="2.5" fill="none" opacity=".7"/></svg>`;
   return '';
 }
@@ -465,11 +602,11 @@ const OFF=[24,50,76,50];
 const starsHtml=s=>`<span class="stars" aria-label="${s} von 3 Sternen">${[1,2,3].map(i=>ic('star',i<=s?'on':'')).join('')}</span>`;
 function renderMap(){const P=prof(),cur=curLevel(),dn=P.daily.date===today()?P.daily.n:0;
   const allDone=LEVELS.every(L=>P.stars[L.id]);
-  $('mission').innerHTML=`<div><b>Tagesziel</b><div class="bar"><i style="width:${Math.min(100,dn/GOAL*100)}%"></i></div><small>${dn>=GOAL?'Geschafft! ':''}${Math.min(dn,GOAL)} von ${GOAL} richtigen Antworten heute</small></div><button class="btn" data-act="level" data-v="${cur}">${allDone?'Meisterprüfung wiederholen':'Weiterfliegen: '+LEVELS[cur].n}</button>`;
+  $('mission').innerHTML=`<div><b>Tagesziel</b><div class="bar"><i style="width:${Math.min(100,dn/GOAL*100)}%"></i></div><small>${dn>=GOAL?'Geschafft! ':''}${Math.min(dn,GOAL)} von ${GOAL} richtigen Antworten heute</small></div><button class="btn" data-act="level" data-v="${cur}">${allDone?LEVELS[cur].n+' wiederholen':'Weiterfliegen: '+LEVELS[cur].n}</button>`;
   let h='',w=-1;
   LEVELS.forEach((L,i)=>{if(L.w!==w){w=L.w;h+=`<h3 class="world"><span>${WORLDS[w]}</span></h3>`}
     const un=unlocked(P,i),s=P.stars[L.id]||0;
-    h+=`<div class="prow"><button class="planet${i===cur?' cur':''}" style="--x:${OFF[i%4]}%" data-act="level" data-v="${i}" ${un?'':'disabled'}><span class="orb${i%3===1?' rg':''}" style="--h:${L.h}">${un?'':ic('lock')}${i===cur?rocketSvg(P.eq):''}</span><b>${L.n}</b><small>${L.t}</small>${starsHtml(s)}</button></div>`});
+    h+=`<div class="prow"><button class="planet${i===cur?' cur':''}" style="--x:${OFF[i%4]}%" data-act="level" data-v="${i}" ${un?'':'disabled'}><span class="orb${i%3===1?' rg':''}" style="--h:${L.h}">${un?'':ic('lock')}${i===cur?rocketSvg(P.eq):''}${P.flags[L.id]?flagSvg(P.flags[L.id]):''}</span><b>${L.n}</b><small>${L.t}</small>${starsHtml(s)}</button></div>`});
   $('planets').innerHTML=h;requestAnimationFrame(drawPath)}
 function drawPath(){const box=$('map');if(!box.offsetParent)return;const r=box.getBoundingClientRect(),P=prof(),cur=curLevel();
   const pts=[...box.querySelectorAll('.orb')].map(e=>{const b=e.getBoundingClientRect();return[b.left-r.left+b.width/2,b.top-r.top+b.height/2]});
@@ -491,16 +628,20 @@ function renderBadges(){const P=prof();
   $('p-badges').innerHTML=`<h2>Abzeichen</h2><p class="mut">${P.badges.length} von ${BADGES.length} gesammelt</p><div class="bgrid">${BADGES.map(b=>badgeCard(b,P.badges.includes(b.id))).join('')}</div>`}
 
 function renderHangar(){const P=prof();
-  const grp=(k,title)=>`<h3>${title}</h3><div class="shop">${SHOP[k].map(it=>{const own=P.own.includes(it.id),eq=P.eq[k]===it.id;
-    const pv=k==='c'?`<span class="sw" style="background:linear-gradient(135deg,${it.b} 60%,${it.f} 60%)"></span>`:k==='p'?(palSvg(it.id)||'<span class="sw" style="border:2px dashed var(--line)"></span>'):`<span class="sw" style="background:linear-gradient(${it.id==='t-fire'?'#fff6b0,#ff7a2f':it.id==='t-blue'?'#f0fdff,#5ad1ff,#3b5bff':'#ff5470,#ffd23f,#7be08a,#5ad1ff,#b98cff'})"></span>`;
-    return `<button class="item${eq?' eq':''}" data-act="buy" data-v="${it.id}">${pv}<b>${it.n}</b><small>${eq?'Ausgerüstet':own?'Auswählen':`<span class="cy">${ic('dust')}</span>${it.p}`}</small></button>`}).join('')}</div>`;
-  $('p-hangar').innerHTML=`<div class="hangar"><div><h2>Hangar</h2><p class="mut">Mit Sternenstaub schaltest du neue Farben, Begleiter und Antriebe frei. Du hast <b class="cy">${P.dust}</b> Sternenstaub.</p><div class="bay">${rocketSvg(P.eq)}${palSvg(P.eq.p)}</div></div><div>${grp('c','Raketenfarbe')}${grp('p','Begleiter')}${grp('t','Antrieb')}</div></div>`}
-function buy(id){const P=prof(),k=id.split('-')[0][0],it=SHOP[k].find(x=>x.id===id);if(!it)return;
-  if(!P.own.includes(id)){if(P.dust<it.p){toast(`Dir fehlen noch ${it.p-P.dust} Sternenstaub`);return}P.dust-=it.p;P.own.push(id);sWin();burst()}
+  const sw=(k,it)=>k==='c'?`<span class="sw" style="background:linear-gradient(135deg,${it.b} 60%,${it.f} 60%)"></span>`
+    :k==='p'?(palSvg(it.id)||'<span class="sw" style="border:2px dashed var(--line)"></span>')
+    :k==='t'?`<span class="sw" style="background:linear-gradient(${it.g})"></span>`
+    :`<span class="sw kp" style="background:${it.u||'var(--bg)'}">${it.rb?RBK.map(c=>`<i style="background:${c}"></i>`).join(''):`<i style="background:${it.kb||'var(--pan2)'}"></i>`.repeat(4)}</span>`;
+  const grp=(k,title)=>`<h3>${title}</h3><div class="shop">${SHOP[k].filter(it=>inSeason(it)||P.own.includes(it.id)).map(it=>{const own=P.own.includes(it.id),eq=P.eq[k]===it.id,ok=own||avail(P,it);
+    return `<button class="item${eq?' eq':''}" data-act="buy" data-v="${it.id}"${ok?'':' disabled'}>${it.when&&!own?`<span class="tag">Special ${it.till}</span>`:''}${sw(k,it)}<b>${it.n}</b><small>${eq?'Ausgerüstet':own?'Auswählen':ok?`<span class="cy">${ic('dust')}</span>${it.p}`:ic('lock')+needText(it)}</small></button>`}).join('')}</div>`;
+  const sp=Object.values(SHOP).flat().filter(it=>it.when&&inSeason(it)&&!P.own.includes(it.id));
+  $('p-hangar').innerHTML=`<div class="hangar"><div><h2>Hangar</h2><p class="mut">Mit Sternenstaub schaltest du neue Farben, Begleiter, Antriebe und Tastenfelder frei. Manche gibt es erst ab einem Rang oder wenn eine Welt fertig ist. Du hast <b class="cy">${P.dust}</b> Sternenstaub.</p>${sp.length?`<p><span class="tag">Special</span> Gerade gibt es ${sp.map(x=>'«'+x.n+'»').join(' und ')}, aber nur ${sp[0].till}. Gekauft bleibt es für immer.</p>`:''}<div class="bay">${rocketSvg(P.eq)}${palSvg(P.eq.p)}</div></div><div>${grp('c','Raketenfarbe')}${grp('p','Begleiter')}${grp('t','Antrieb')}${grp('k','Tastenfeld')}</div></div>`}
+function buy(id){const P=prof(),k=id[0],it=SHOP[k]?.find(x=>x.id===id);if(!it)return;
+  if(!P.own.includes(id)){if(!avail(P,it)){toast(needText(it));return}if(P.dust<it.p){toast(`Dir fehlen noch ${it.p-P.dust} Sternenstaub`);return}P.dust-=it.p;P.own.push(id);sWin();burst()}
   P.eq[k]=id;const nb=checkBadges(P);save();renderTop();renderHangar();if(nb.length)toast('Neues Abzeichen: '+nb.map(b=>b.n).join(', '))}
 
 /* ---------- Spielrunde ---------- */
-let RD=null,LAST=null,timerI=null,busy=false;const WARM=new Set();
+let RD=null,LAST=null,timerI=null,busy=false;const WARM=new Set(),WARM_BONUS=10;
 function makeQs(g,n){const out=[],seen=new Set();let t=0;while(out.length<n&&t<300){t++;const q=g();if(seen.has(q.q)&&t<250)continue;seen.add(q.q);out.push(q)}return out}
 function fixQs(){const P=prof(),all=[];for(let a=2;a<=10;a++)for(let b=a;b<=10;b++){const f=P.facts[fk(a,b)];all.push([a,b,(f?f.bad*2-f.s+(f.s<3?1:0):.5)+Math.random()*.6])}
   all.sort((x,y)=>y[2]-x[2]);return all.slice(0,10).map(([a,b])=>{if(Math.random()<.5)[a,b]=[b,a];return Math.random()<.3?divQ(a,b):mulQ(a,b)}).sort(()=>Math.random()-.5)}
@@ -515,11 +656,11 @@ function startRound(mode,li){clearInterval(timerI);busy=false;
   else if(mode==='warm'){RD.qs=warmQs();RD.n=10;RD.title='Warm-up: 10 Aufgaben zum Einstieg';RD.h=30}
   else{RD.qs=[blitzQ()];RD.title='Blitzrunde';RD.end=Date.now()+60000;RD.h=50}
   LAST={mode,li};startPlay()}
-function startPlay(){show('s-play');$('ptitle').textContent=RD.title;$('goal').style.setProperty('--h',RD.h);$('trocket').innerHTML=rocketSvg(prof().eq);
+function startPlay(){show('s-play');$('ptitle').textContent=RD.title;$('goal').style.setProperty('--h',RD.h);$('trocket').innerHTML=rocketSvg(prof().eq);applyPad(prof().eq);
   const bl=RD.mode==='blitz';$('timer').hidden=!bl;$('track').hidden=bl;
   if(bl)timerI=setInterval(tick,100);renderQ()}
 function tick(){const left=RD.end-Date.now();$('tbar').style.width=Math.max(0,left/600)+'%';if(left<=0){clearInterval(timerI);finish()}}
-function renderQ(){const q=RD.qs[RD.i];$('qtext').textContent=q.q.includes('=')?q.q:q.q+' =';
+function renderQ(){const q=RD.qs[RD.i];$('qtext').textContent=q.q.includes('=')?q.q:q.q+' =';$('qtext').classList.toggle('long',q.q.length>14);
   $('card').className='qcard';$('fb').textContent='';$('fb').className='';$('hint').hidden=true;$('okb').textContent='OK';renderAns();renderStreak();
   if(RD.mode!=='blitz'){const f=RD.i/RD.qs.length;$('tfill').style.width=`calc(${f} * (100% - 24px))`;$('trocket').style.left=`calc(${f} * (100% - 24px))`}}
 function renderAns(){$('ans').textContent=RD.inp?fmt(+RD.inp):'?';$('ans').classList.toggle('empty',!RD.inp)}
@@ -558,13 +699,14 @@ function finish(){clearInterval(timerI);const P=prof(),rd=RD,r0=rankOf(P.xp).i;R
   else if(rd.mode==='blitz'){const best=rd.ok>P.blitz;P.blitz=Math.max(P.blitz,rd.ok);P.rounds++;
     info.title=best?'Neuer Rekord!':'Zeit abgelaufen!';info.sub=`${rd.ok} richtige Antworten in 60 Sekunden.`+(best?'':` Dein Rekord: ${P.blitz}.`);info.cheer=best&&rd.ok>0;
     info.btns.push(['Nochmal','again']);info.btns.push(['Sternenkarte','map',null,'alt'])}
-  else if(rd.mode==='warm'){WARM.add(P.id);P.rounds++;const c=curLevel();info.title='Aufgewärmt!';info.sub=`${rd.ok} von ${rd.n} beim ersten Versuch richtig. Jetzt bist du bereit für die Expedition.`;info.cheer=rd.ok>=7;
+  else if(rd.mode==='warm'){WARM.add(P.id);P.rounds++;const c=curLevel(),bon=P.warm!==today();if(bon){P.warm=today();P.warms=(P.warms||0)+1;rd.dust+=WARM_BONUS}info.title='Aufgewärmt!';info.sub=`${rd.ok} von ${rd.n} beim ersten Versuch richtig.${bon?` Dafür gibt es heute ${WARM_BONUS} Sternenstaub Bonus.`:''} Jetzt bist du bereit für die Expedition.`;info.cheer=rd.ok>=7;
     info.btns.push([`Weiterfliegen: ${LEVELS[c].n}`,'level',c]);info.btns.push(['Sternenkarte','map',null,'alt'])}
   else{P.repairs++;P.rounds++;info.title='Reparatur abgeschlossen';info.sub=`${rd.ok} von ${rd.n} beim ersten Versuch richtig. Schau auf deiner 1×1-Tafel, welche Felder schon golden sind.`;info.cheer=rd.ok>=7;
     info.btns.push(['Nochmal reparieren','again']);info.btns.push(['Zur 1×1-Tafel','tab','tafel','alt'])}
   P.xp+=rd.xp;P.dust+=rd.dust;
   info.rows=[['Erfahrung','+'+rd.xp+' XP'],['Sternenstaub','+'+rd.dust],['Beste Serie',rd.maxs]];
   const r1=rankOf(P.xp);if(r1.i>r0){info.rows.push(['Neuer Rang',r1.n]);info.cheer=true}
+  const nf=LEVELS.filter(L=>P.stars[L.id]>0&&!P.flags[L.id]).length;stampFlags(P);if(nf)info.rows.push(['Neue Flagge',shopItem('c',P.eq.c).n]);
   info.badges=checkBadges(P);if(info.badges.length)info.cheer=true;save();
   show('s-res');$('rtitle').textContent=info.title;$('rsub').textContent=info.sub;
   $('rstars').innerHTML=info.stars==null?'':[1,2,3].map(i=>`<span class="${i<=info.stars?'on':''}" style="--d:${i*.25}s">${ic('star')}</span>`).join('');

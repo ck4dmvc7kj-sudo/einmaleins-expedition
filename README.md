@@ -7,8 +7,14 @@ Ein spielerischer Rechentrainer für das 1×1. Man fliegt mit einer Rakete von P
 3. **Nullen-System:** 7 · 30, 40 · 60, 800 · 30, 2400 : 30
 4. **Punkt-vor-Strich-Haufen:** 3 · 4 + 5, 36 : 4 + 7, 3 · 4 + 5 · 6
 5. **Meister-Station:** Meisterprüfung mit allem gemischt
+6. **Längen-Gürtel:** km, m, dm, cm, mm umrechnen, gemischte Schreibweise, rechnen (7 · 8 cm = 560 mm)
+7. **Hohlmass-Wolke:** hl, l, dl, cl, ml
+8. **Zeit-Strudel:** h, min, s, Tage, Wochen, Jahre, Bruchteile (¾ h) und Zeitspannen (8.40 bis 9.15 Uhr)
+9. **Gewichts-Riesen:** t, kg, g, mg, dazu die Grössen-Prüfung mit allem gemischt
 
 Dazu gibt es Sterne, XP, Ränge, Abzeichen, eine 60-Sekunden-Blitzrunde, eine farbige 1×1-Tafel mit Reparatur-Mission, einen Hangar zum Freischalten und ein Warm-up beim Öffnen.
+
+**Belohnungen im Hangar:** Raketenfarben, Begleiter, Antriebe und Tastenfelder (das Tastenfeld beim Rechnen). Manches gibt es erst ab einem Rang (`r`) oder wenn eine Welt fertig ist (`a`). **Specials** mit `when:['MM-TT','MM-TT']` sind nur in dieser Zeit im Hangar (Weihnachten, Fasnacht, Frühling, Sommer, Herbst), gekauft bleiben sie für immer. Jeder erreichte Planet bekommt eine Flagge in der Raketenfarbe von diesem Moment. Das erste Warm-up des Tages gibt 10 Sternenstaub Bonus.
 
 ## Spielstand
 
