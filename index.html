@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Einmaleins-Expedition</title>
-<meta name="claude:search" content="Ein Rechentrainer für das Einmaleins im Weltraum-Look: Man fliegt mit einer Rakete von Planet zu Planet und schaltet Levels der Reihe nach frei, vom kleinen 1×1 über Geteilt-Aufgaben und Rechnen mit Nullen bis zu Punkt vor Strich, danach per Hyperraum-Sprung in die Grössen-Galaxie (Längen, Hohlmasse, Zeiten, Gewichte). Mit Sternen, Erfahrungspunkten, Serien, Abzeichen, einer 60-Sekunden-Blitzrunde, einer farbigen 1×1-Tafel und einem Hangar, in dem man Raketenfarben, Begleiter und Tastenfelder freischaltet, mit saisonalen Specials. Ein freiwilliges Warm-up mit 10 Aufgaben gibt einmal am Tag Bonus-Sternenstaub, und der Spielstand lässt sich als JSON-Datei speichern und wieder laden. Ähnlich wie ein Lernspiel oder Kopfrechentrainer mit Spielerprofilen.">
+<meta name="claude:search" content="Ein Rechentrainer für das Einmaleins im Weltraum-Look: Man fliegt mit einer Rakete von Planet zu Planet und schaltet Levels der Reihe nach frei, vom kleinen 1×1 über Geteilt-Aufgaben und Rechnen mit Nullen bis zu Punkt vor Strich, danach per Hyperraum-Sprung in die Grössen-Galaxie (Längen, Hohlmasse, Zeiten, Gewichte). Mit Sternen, Erfahrungspunkten, Serien, Abzeichen, einer 60-Sekunden-Blitzrunde, einer farbigen 1×1-Tafel und einem Hangar, in dem man Raketenfarben, Begleiter und Tastenfelder freischaltet, mit saisonalen Specials. Ein freiwilliges Warm-up mit 10 Aufgaben gibt einmal am Tag Bonus-Sternenstaub, und der Spielstand lässt sich als JSON-Datei speichern und wieder laden. Ähnlich wie ein Lernspiel oder Kopfrechentrainer mit eigenen Profilen.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;600;800&display=swap" rel="stylesheet">
@@ -578,7 +578,7 @@ const starCount=P=>LEVELS.reduce((s,L)=>s+(P.stars[L.id]||0),0);
 function curLevel(){const P=prof();let c=LEVELS.findIndex((L,i)=>unlocked(P,i)&&!P.stars[L.id]);if(c<0)c=LEVELS.length-1;return c}
 
 /* ---------- Ränge, Abzeichen, Hangar ---------- */
-const RANKS=[[0,'Startrampe'],[250,'Umlaufbahn'],[700,'Mondlandung'],[1500,'Marsmission'],[3000,'Jupiter-Kurs'],[5000,'Sternenflotte'],[8000,'Galaxie-Legende'],[12000,'Universums-Kapitän']];
+const RANKS=[[0,'Startrampe'],[250,'Umlaufbahn'],[700,'Mondlandung'],[1500,'Marsmission'],[3000,'Jupiter-Kurs'],[5000,'Sternenflotte'],[8000,'Galaxie-Legende'],[12000,'Universums-Kapitänin oder -Kapitän']];
 function rankOf(xp){let i=0;while(i+1<RANKS.length&&xp>=RANKS[i+1][0])i++;const lo=RANKS[i][0],nx=RANKS[i+1]?.[0];return{i,n:RANKS[i][1],next:nx,pct:nx?Math.round((xp-lo)/(nx-lo)*100):100}}
 const rowDone=(P,r)=>TEN.every(b=>status(P.facts[fk(r,b)])===3);
 const worldDone=(P,w)=>LEVELS.filter(L=>L.w===w).every(L=>(P.stars[L.id]||0)>=1);
@@ -592,19 +592,19 @@ const BADGES=[
   {id:'b-t1k',  s:'1k', n:'1000 Treffer',     d:'1000 richtige Antworten',               c:P=>P.total>=1000},
   {id:'b-d3',   s:'3T', n:'Drei-Tage-Kurs',   d:'3 Tage hintereinander geübt',           c:P=>P.days.streak>=3},
   {id:'b-d7',   s:'7T', n:'Wochenflug',       d:'7 Tage hintereinander geübt',           c:P=>P.days.streak>=7},
-  {id:'b-r7',   s:'7',  n:'7er-Profi',        d:'Die ganze 7er-Reihe gemeistert',        c:P=>rowDone(P,7)},
+  {id:'b-r7',   s:'7',  n:'7er-Expertin oder -Experte',        d:'Die ganze 7er-Reihe gemeistert',        c:P=>rowDone(P,7)},
   {id:'b-r689', s:'8',  n:'Knacknüsse',       d:'6er-, 8er- und 9er-Reihe gemeistert',   c:P=>[6,8,9].every(r=>rowDone(P,r))},
   {id:'b-w0',   s:'N',  n:'Nebel erforscht',  d:'Alle Planeten im Einmaleins-Nebel',     c:P=>worldDone(P,0)},
-  {id:'b-w1',   s:'G',  n:'Teilungs-Pilot',   d:'Alle Planeten der Geteilt-Galaxie',     c:P=>worldDone(P,1)},
-  {id:'b-w2',   s:'0',  n:'Nullen-Held',      d:'Alle Planeten im Nullen-System',        c:P=>worldDone(P,2)},
+  {id:'b-w1',   s:'G',  n:'Teilungs-Pilotin oder -Pilot',   d:'Alle Planeten der Geteilt-Galaxie',     c:P=>worldDone(P,1)},
+  {id:'b-w2',   s:'0',  n:'Nullen-Heldin oder -Held',      d:'Alle Planeten im Nullen-System',        c:P=>worldDone(P,2)},
   {id:'b-w3',   s:'P',  n:'Punkt-vor-Strich', d:'Alle Planeten im Punkt-vor-Strich-Haufen',c:P=>worldDone(P,3)},
-  {id:'b-w4',   s:'M',  n:'Meisterpilot',     d:'Die Meisterprüfung bestanden',           c:P=>worldDone(P,4)},
-  {id:'b-w5',   s:'m',  n:'Längen-Profi',     d:'Alle Planeten im Längen-Gürtel',         c:P=>worldDone(P,5)},
-  {id:'b-w6',   s:'l',  n:'Hohlmass-Profi',   d:'Alle Planeten in der Hohlmass-Wolke',    c:P=>worldDone(P,6)},
-  {id:'b-w7',   s:'h',  n:'Zeit-Profi',       d:'Alle Planeten im Zeit-Strudel',          c:P=>worldDone(P,7)},
-  {id:'b-w8',   s:'kg', n:'Gewichts-Profi',   d:'Alle Planeten bei den Gewichts-Riesen',  c:P=>worldDone(P,8)},
-  {id:'b-hyper',s:'H',  n:'Hyperraum-Pilot',  d:'In die Grössen-Galaxie gesprungen',      c:P=>P.seen.includes(1)},
-  {id:'b-flag', s:'F',  n:'Flaggensammler',   d:'Flaggen in 3 verschiedenen Farben',      c:P=>new Set(Object.values(P.flags)).size>=3},
+  {id:'b-w4',   s:'M',  n:'Meisterpilotin oder Meisterpilot',     d:'Die Meisterprüfung bestanden',           c:P=>worldDone(P,4)},
+  {id:'b-w5',   s:'m',  n:'Längen-Expertin oder -Experte',     d:'Alle Planeten im Längen-Gürtel',         c:P=>worldDone(P,5)},
+  {id:'b-w6',   s:'l',  n:'Hohlmass-Expertin oder -Experte',   d:'Alle Planeten in der Hohlmass-Wolke',    c:P=>worldDone(P,6)},
+  {id:'b-w7',   s:'h',  n:'Zeit-Expertin oder -Experte',       d:'Alle Planeten im Zeit-Strudel',          c:P=>worldDone(P,7)},
+  {id:'b-w8',   s:'kg', n:'Gewichts-Expertin oder -Experte',   d:'Alle Planeten bei den Gewichts-Riesen',  c:P=>worldDone(P,8)},
+  {id:'b-hyper',s:'H',  n:'Hyperraum-Pilotin oder -Pilot',  d:'In die Grössen-Galaxie gesprungen',      c:P=>P.seen.includes(1)},
+  {id:'b-flag', s:'F',  n:'Flaggensammlerin oder Flaggensammler',   d:'Flaggen in 3 verschiedenen Farben',      c:P=>new Set(Object.values(P.flags)).size>=3},
   {id:'b-spec', s:'S',  n:'Special',          d:'Ein Special aus dem Hangar gekauft',     c:P=>P.own.some(id=>Object.values(SHOP).flat().find(x=>x.id===id)?.when)},
   {id:'b-warm', s:'W',  n:'Gut aufgewärmt',   d:'An 5 Tagen das Warm-up gemacht',         c:P=>(P.warms||0)>=5},
   {id:'b-xmas', s:'✦',  n:'Weihnachtsstern',  d:'Den Weihnachtsstern gefangen',          c:P=>!!P.xstar},
